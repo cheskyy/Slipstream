@@ -8,7 +8,7 @@ Buka [Lihat.html](Lihat.html) untuk memilih empat gambar dan membandingkan tiga 
 
 [Notebook Gambar-T4](Gambar-T4.ipynb) menggunakan Blender 5.3.1, Cycles dan GPU yang tersedia di Colab. Pilih T4 dan unggah satu atau kedua berkas adegan melalui panel Files. Tunggu unggahan selesai, lalu jalankan dua sel secara berurutan. File audio tidak diperlukan. Unduh arsip PNG sebelum sesi berakhir.
 
-Notebook mengambil 18 posisi kamera pada 1280 × 544, dengan batas 36 sampel, serta dua gambar detail pada 1920 × 816, dengan batas 128 sampel. Detail kemudi ada di frame 353 dan detail drift di frame 705. Empat [gambar uji](Pratinjau/) menggunakan resolusi lebih rendah, 7–10 sampel dan tanpa motion blur.
+Notebook mengambil 18 posisi kamera pada 1280 × 544, dengan batas 36 sampel, serta dua gambar detail pada 1920 × 816, dengan batas 128 sampel. Detail kemudi ada di frame 353 dan detail drift di frame 705. Folder [Pratinjau](Pratinjau/) berisi 13 gambar uji versi 13 dengan sampel rendah. Empat di antaranya tersedia di pemutar lokal. Folder [Galeri](Galeri/) berisi 13 render pengembangan versi 9 dan 10 pada 1920 × 816.
 
 ## Penyuntingan
 

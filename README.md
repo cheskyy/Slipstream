@@ -1,12 +1,90 @@
 # Slipstream
 
-**Terminal Sagara · BMW M2 F87 · Blender 5.3.1**
+**Terminal Sagara　/　BMW M2 F87　/　Blender 5.3.1**
 
-Pintu hanggar terangkat. BMW keluar dari bayangan, melintas di depan kamera, lalu masuk ke lintasan drift di antara kontainer. Potongan pertama berdurasi 30 detik dengan 750 frame pada 25 fps. Proyek ini berisi adegan 3D yang bisa disunting, gambar uji, dan campuran suara stereo.
+[![BMW M2 meluncur di depan kontainer dengan asap ban di belakang](Film/Galeri/P04-Kemudi.png)](Film/Galeri/P04-Kemudi.png)
 
-![BMW M2 di dalam hanggar, sesaat sebelum rem dilepas](Film/Pratinjau/353.png)
+*Uji kamera lintasan dari tahap pengembangan.*
 
-[Timeline Blender](Film/Slipstream-13.blend) · [Panduan adegan](Film/Baca.md) · [Tata suara dan kredit](Film/Audio/Catatan.md) · [Proyek BeachWise](BeachWise.md)
+Pintu hanggar terangkat. BMW keluar ke dermaga, melintas di depan kamera, lalu berputar di antara deretan kontainer. Potongan pertama berdurasi **30 detik** dengan 750 frame pada 25 fps.
+
+[Galeri versi 13](#galeri-versi-13) · [Galeri HD](#galeri-hd) · [Membuka proyek](#membuka-proyek) · [Tata suara](#membandingkan-suara) · [Panduan adegan](Film/Baca.md)
+
+## Galeri versi 13
+
+Klik gambar untuk membuka PNG. Urutan ini menggabungkan uji awal dan revisi kamera versi 13. Waktu dihitung dari frame pertama.
+
+### Hanggar 08
+
+| Pantulan pintu · 1,36 dtk | Cahaya di kaca depan · 3,88 dtk |
+| :--- | :--- |
+| [![Pantulan pintu · 1,36 dtk](Film/Pratinjau/35.png)](Film/Pratinjau/35.png) | [![Cahaya di kaca depan · 3,88 dtk](Film/Pratinjau/98.png)](Film/Pratinjau/98.png) |
+
+| Lantai inspeksi · 6,44 dtk | Starter · 11,28 dtk |
+| :--- | :--- |
+| [![Lantai inspeksi · 6,44 dtk](Film/Pratinjau/162.png)](Film/Pratinjau/162.png) | [![Starter · 11,28 dtk](Film/Pratinjau/283.png)](Film/Pratinjau/283.png) |
+
+| Roda depan · 12,44 dtk | Kemudi berbelok · 14,08 dtk |
+| :--- | :--- |
+| [![Roda depan · 12,44 dtk](Film/Pratinjau/312.png)](Film/Pratinjau/312.png) | [![Kemudi berbelok · 14,08 dtk](Film/Pratinjau/353.png)](Film/Pratinjau/353.png) |
+
+### Keluar dari garasi
+
+[![BMW melewati ambang hanggar pada detik 15,40](Film/Pratinjau/386.png)](Film/Pratinjau/386.png)
+
+*15,40 detik · Cahaya dermaga menyapu bodi saat roda depan melewati ambang.*
+
+| Menuju dermaga · 16,08 dtk | Melewati pilar · 19,20 dtk |
+| :--- | :--- |
+| [![Menuju dermaga · 16,08 dtk](Film/Pratinjau/403.png)](Film/Pratinjau/403.png) | [![Melewati pilar · 19,20 dtk](Film/Pratinjau/481.png)](Film/Pratinjau/481.png) |
+
+### Drift
+
+| Lintasan samping · 20,28 dtk | Awal putaran · 26,32 dtk |
+| :--- | :--- |
+| [![Lintasan samping · 20,28 dtk](Film/Pratinjau/508.png)](Film/Pratinjau/508.png) | [![Awal putaran · 26,32 dtk](Film/Pratinjau/659.png)](Film/Pratinjau/659.png) |
+
+| Perpindahan beban · 28,16 dtk | Jejak ban · 29,76 dtk |
+| :--- | :--- |
+| [![Perpindahan beban · 28,16 dtk](Film/Pratinjau/705.png)](Film/Pratinjau/705.png) | [![Jejak ban · 29,76 dtk](Film/Pratinjau/745.png)](Film/Pratinjau/745.png) |
+
+## Galeri HD
+
+Render pengembangan pada **1920 × 816**. Gambar sampul dan dua belas gambar berikut berasal dari uji garasi versi 9 dan dermaga versi 10. Bentuk sayap, posisi kamera dan jalur mobil berbeda dari versi 13.
+
+<details open>
+<summary><strong>Uji material dan pencahayaan hanggar</strong></summary>
+
+| Cat metalik | Pantulan plafon |
+| :--- | :--- |
+| [![Cat metalik](Film/Galeri/G01-Pintu.png)](Film/Galeri/G01-Pintu.png) | [![Pantulan plafon](Film/Galeri/G02-Kaca.png)](Film/Galeri/G02-Kaca.png) |
+
+| Atap dari atas | Fokus ke pilar 08 |
+| :--- | :--- |
+| [![Atap dari atas](Film/Galeri/G03-Atap.png)](Film/Galeri/G03-Atap.png) | [![Fokus ke pilar 08](Film/Galeri/G04-Pilar.png)](Film/Galeri/G04-Pilar.png) |
+
+| Rangka lift | Sudut rendah |
+| :--- | :--- |
+| [![Rangka lift](Film/Galeri/G05-Starter.png)](Film/Galeri/G05-Starter.png) | [![Sudut rendah](Film/Galeri/G06-Roda.png)](Film/Galeri/G06-Roda.png) |
+
+</details>
+
+<details open>
+<summary><strong>Uji kamera luar dan asap ban</strong></summary>
+
+| Garis cahaya di pintu | Hanggar terbuka |
+| :--- | :--- |
+| [![Garis cahaya di pintu](Film/Galeri/G07-Ambang.png)](Film/Galeri/G07-Ambang.png) | [![Hanggar terbuka](Film/Galeri/G08-Dermaga.png)](Film/Galeri/G08-Dermaga.png) |
+
+| Roda melewati gerbang | Akselerasi |
+| :--- | :--- |
+| [![Roda melewati gerbang](Film/Galeri/P01-Gerbang.png)](Film/Galeri/P01-Gerbang.png) | [![Akselerasi](Film/Galeri/P02-Akselerasi.png)](Film/Galeri/P02-Akselerasi.png) |
+
+| Putaran dari atas | Asap dari roda belakang |
+| :--- | :--- |
+| [![Putaran dari atas](Film/Galeri/P03-Putaran.png)](Film/Galeri/P03-Putaran.png) | [![Asap dari roda belakang](Film/Galeri/P05-Asap.png)](Film/Galeri/P05-Asap.png) |
+
+</details>
 
 ## Membuka proyek
 
@@ -30,13 +108,7 @@ Buka **`Film/Slipstream-13.blend`** untuk menyunting potongan kamera, dua kartu 
 | [Lihat.html](Film/Lihat.html) | Buka dari komputer setelah mengunduh proyek. Pilih empat gambar uji dan bandingkan tiga versi audio pada waktu yang sama. |
 | [Gambar-T4.ipynb](Film/Gambar-T4.ipynb) | Render gambar uji di Colab dengan GPU T4. Unggah satu atau kedua file adegan dari folder `Film`. |
 
-## Dari hanggar ke dermaga
-
-| Keluar dari hanggar · 15,40 detik | Lintasan samping · 19,20 detik | Drift dari udara · 28,16 detik |
-| --- | --- | --- |
-| ![Ambang pintu](Film/Pratinjau/386.png) | ![Roda depan di dermaga](Film/Pratinjau/481.png) | ![Asap dan jejak ban dari atas](Film/Pratinjau/705.png) |
-
-Gambar di halaman ini memakai sampel rendah untuk meninjau komposisi. [Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/BeachWise/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
+[Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/BeachWise/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
 
 ## Membandingkan suara
 
@@ -49,7 +121,3 @@ Mulai dari detik 24 untuk mendengarkan pengereman, perpindahan gigi dan awal sel
 ## Kredit
 
 Model dasar [BMW M2](https://sketchfab.com/3d-models/bmw-m2-394feedd0a0742c595917c7b0f6edcad) karya Manuel Contento digunakan dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tim menyesuaikan bodi, material, aero, kabin, suspensi dan rig roda. Lihat [sumber model dan tekstur](Film/Baca.md#bmw-m2) serta [kredit rekaman dan status lisensi](Film/Audio/Catatan.md) sebelum mendistribusikan ulang aset.
-
-## BeachWise
-
-[Dokumentasi proyek pantai](BeachWise.md) memuat panduan untuk membuka [BeachWise.blend](BeachWise.blend) dan [Animasi Pantai.blend](Animasi%20Pantai.blend). Berkas proyek pantai tetap berada di lokasi semula.
