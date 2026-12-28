@@ -25,3 +25,8 @@ __pycache__/
 ._*
 Thumbs.db
 Desktop.ini
+
+# Ekspor sementara dari penyuntingan film
+/Film/Edit/
+/Film/*.temp
+/Film/Slipstream-13-Gambar.zip

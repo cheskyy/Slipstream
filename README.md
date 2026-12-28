@@ -1,46 +1,55 @@
-# BeachWise
+# Slipstream
 
-Animasi 3D edukasi keselamatan di pantai untuk tugas akhir 3D Modelling. Lewat cerita bola yang terbawa ombak, penonton diajak mengenali rambu dan memilih tindakan yang aman. Pesan penting disampaikan lewat gambar, teks, dan narasi deskriptif.
+**Terminal Sagara · BMW M2 F87 · Blender 5.3.1**
 
-![Pemandangan pantai dengan pengunjung, pos penjaga, rambu, perahu dan ombak](docs/pantai.png)
+Pintu hanggar terangkat. BMW keluar dari bayangan, melintas di depan kamera, lalu masuk ke lintasan drift di antara kontainer. Potongan pertama berdurasi 30 detik dengan 750 frame pada 25 fps. Proyek ini berisi adegan 3D yang bisa disunting, gambar uji, dan campuran suara stereo.
 
-**Buka [BeachWise.blend](BeachWise.blend) di Blender 5.1.** Pilih scene di kanan atas jendela Blender.
+![BMW M2 di dalam hanggar, sesaat sebelum rem dilepas](Film/Pratinjau/353.png)
 
-| Scene | Isi |
+[Timeline Blender](Film/Slipstream-13.blend) · [Panduan adegan](Film/Baca.md) · [Tata suara dan kredit](Film/Audio/Catatan.md) · [Proyek BeachWise](BeachWise.md)
+
+## Membuka proyek
+
+Dua file adegan memakai [Git LFS](https://git-lfs.com/). Untuk salinan baru, jalankan perintah berikut dari folder tempat proyek akan disimpan.
+
+```sh
+git lfs install
+git clone https://github.com/cheskyy/BeachWise.git Slipstream
+cd Slipstream
+git lfs pull
+```
+
+Kalau sudah punya salinan repo, simpan pekerjaan lokal lebih dulu. Di folder repo, jalankan `git lfs install`, `git pull --ff-only`, lalu `git lfs pull`. Pastikan kedua file adegan berukuran sekitar 140 MB.
+
+Buka **`Film/Slipstream-13.blend`** untuk menyunting potongan kamera, dua kartu judul dan sepuluh jalur audio. Pertahankan susunan folder `Film` saat menyalin proyek agar tautan antarberkas tetap berfungsi.
+
+| Berkas | Isi |
 | --- | --- |
-| `01 - BeachWise` | Adegan pantai dengan 18 paket aset, empat sudut kamera baru, ombak, bendera, dan pengunjung |
-| `02 - Alternatif` | [Galeri 15 paket aset](docs/galeri.png) untuk memilih model tambahan |
+| [Garasi-13.blend](Film/Garasi-13.blend) | Frame 1–406. Pintu hanggar, starter, gerak kemudi dan lintasan keluar. |
+| [Dermaga-13.blend](Film/Dermaga-13.blend) | Frame 457–750. Kamera samping, gerak roda, drift dan asap ban. |
+| [Lihat.html](Film/Lihat.html) | Buka dari komputer setelah mengunduh proyek. Pilih empat gambar uji dan bandingkan tiga versi audio pada waktu yang sama. |
+| [Gambar-T4.ipynb](Film/Gambar-T4.ipynb) | Render gambar uji di Colab dengan GPU T4. Unggah satu atau kedua file adegan dari folder `Film`. |
 
-[Detail rambu dan pos pantai](docs/rambu.png) · [Pantai sebelum penggabungan](docs/pratinjau.png) · [Kredit dan lisensi](docs/kredit-beachwise.md)
+## Dari hanggar ke dermaga
 
-## Mulai bekerja
+| Keluar dari hanggar · 15,40 detik | Lintasan samping · 19,20 detik | Drift dari udara · 28,16 detik |
+| --- | --- | --- |
+| ![Ambang pintu](Film/Pratinjau/386.png) | ![Roda depan di dermaga](Film/Pratinjau/481.png) | ![Asap dan jejak ban dari atas](Film/Pratinjau/705.png) |
 
-1. Jalankan `git clone https://github.com/cheskyy/BeachWise.git`, lalu masuk ke folder `BeachWise`. Kalau sudah punya salinan repo, cukup jalankan `git pull --ff-only` sebelum membuka Blender.
-2. Di scene utama, tekan **Numpad 0** untuk beralih ke tampilan kamera. Tekan **Space** pada Timeline untuk melihat gerakan ombak dan bendera.
-3. Sepakati siapa yang mengedit file utama. Untuk bekerja bersamaan, simpan model terpisah di `assets/models/`. Penanggung jawab adegan dapat menggabungkannya lewat **File → Append**.
-4. Simpan perubahan, periksa `git status`, lalu commit dan push hanya berkas yang diperlukan. Git tidak bisa menggabungkan dua versi file Blender secara otomatis.
+Gambar di halaman ini memakai sampel rendah untuk meninjau komposisi. [Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/BeachWise/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
 
-## Isi proyek
+## Membandingkan suara
 
-| Lokasi | Isi |
-| --- | --- |
-| `BeachWise.blend` | Proyek gabungan dengan tekstur yang dikemas di dalam file |
-| `Animasi Pantai.blend` | Versi awal dengan pasir, laut, pohon kelapa, dan bangunan awal |
-| `assets/models/` | Model terpisah buatan tim dan aset yang boleh dibagikan |
-| `assets/textures/` | Tekstur dan gambar rambu |
-| `assets/hdri/` | Pencahayaan lingkungan |
-| [Catatan aset](docs/aset.md) | Daftar model tim dan kredit aset dari luar |
-| `renders/` dan `local/` | Folder lokal untuk render dan berkas kerja yang tidak masuk Git |
+Mulai dari detik 24 untuk mendengarkan pengereman, perpindahan gigi dan awal selip.
 
-Pakai **File → External Data → Make All Paths Relative** setelah menambahkan tekstur. Sebelum membagikan perubahan, periksa **Report Missing Files**.
+- [Master](Film/Audio/Master.wav) memuat audio yang sama dengan campuran sepuluh jalur di timeline.
+- [Drift Plus](Film/Audio/Drift-Plus.wav) menonjolkan mesin dan ban pada lima detik terakhir.
+- [Tanpa musik](Film/Audio/Tanpa-Musik.wav) memperdengarkan ambience hanggar, mesin, suara ban dan pantulan di dermaga.
 
-## Target produksi
+## Kredit
 
-- [x] Bentuk awal pantai dan ombak dengan Ocean Modifier.
-- [ ] Dokumentasikan sedikitnya lima model berbeda buatan tim.
-- [x] Tata pos penjaga, rambu larangan, bendera, bola, dan pelampung.
-- [ ] Susun gerak kamera dan karakter, lalu cek pesan keselamatan bersama sumber resmi setempat.
-- [ ] Uji keterbacaan teks tanpa suara dan kejelasan narasi tanpa gambar.
-- [ ] Ekspor MP4 minimal 60 detik. Pada 24 fps, durasi ini memerlukan 1.440 frame.
+Model dasar [BMW M2](https://sketchfab.com/3d-models/bmw-m2-394feedd0a0742c595917c7b0f6edcad) karya Manuel Contento digunakan dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tim menyesuaikan bodi, material, aero, kabin, suspensi dan rig roda. Lihat [sumber model dan tekstur](Film/Baca.md#bmw-m2) serta [kredit rekaman dan status lisensi](Film/Audio/Catatan.md) sebelum mendistribusikan ulang aset.
 
-Rentang awal adegan adalah frame 1–250 pada 24 fps. Simpan urutan frame render di folder lokal `renders/`.
+## BeachWise
+
+[Dokumentasi proyek pantai](BeachWise.md) memuat panduan untuk membuka [BeachWise.blend](BeachWise.blend) dan [Animasi Pantai.blend](Animasi%20Pantai.blend). Berkas proyek pantai tetap berada di lokasi semula.

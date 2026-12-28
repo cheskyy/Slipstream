@@ -5,3 +5,7 @@
 *.hdr binary
 *.png binary
 *.jpg binary
+
+*.wav binary
+Film/Garasi-13.blend filter=lfs diff=lfs merge=lfs -text
+Film/Dermaga-13.blend filter=lfs diff=lfs merge=lfs -text
