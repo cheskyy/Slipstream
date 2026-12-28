@@ -2,6 +2,26 @@
 
 **Terminal Sagara　/　BMW M2 F87　/　Blender 5.3.1**
 
+## Versi 14 · Pembalap dan kabin
+
+**39 detik · 975 frame · 25 fps · proyek UHD**
+
+[Unduh animasi lengkap · MP4 HD 720p · 35 MB](https://github.com/cheskyy/Slipstream/raw/refs/heads/main/Film/Render14/Slipstream-14-HD.mp4)
+
+Pembalap membuka pintu, masuk, menurunkan kaca dan mengemudi ke dermaga. Setelah putaran terakhir, ia berhenti dan keluar dari BMW. Warna helm dan setelan mengikuti cat biru petrol mobil.
+
+[Petunjuk dan kontrol](Film/Panduan-14.md) · [Timeline film](Film/Slipstream-14.blend) · [Garasi](Film/Garasi-14.blend) · [Dermaga](Film/Dermaga-14.blend) · [Notebook gambar](Film/Gambar-14-T4.ipynb)
+
+| Kabin · frame 264 | Dermaga · frame 974 |
+| --- | --- |
+| [![Sarung tangan dan setelan di kabin](Film/Pratinjau-14/264.png)](Film/Pratinjau-14/264.png) | [![Pembalap dan BMW di Terminal Sagara](Film/Pratinjau-14/974.png)](Film/Pratinjau-14/974.png) |
+
+Ambil seluruh proyek dengan Git LFS. Buka berkas adegan untuk mengatur **KONTROL • Pintu & Kaca**. Buka timeline untuk merender film. Sumber versi 13 dan pratinjaunya tetap tersedia di bawah.
+
+Model [Racer](https://sketchfab.com/3d-models/racer-719cc1246f5642fbbd8512108f114028) karya Luqman.artwork menggunakan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rig, warna, detail pakaian dan gerakan ditambahkan dalam versi 14.
+
+## Versi 13 · Potongan awal
+
 [![BMW M2 meluncur di depan kontainer dengan asap ban di belakang](Film/Galeri/P04-Kemudi.png)](Film/Galeri/P04-Kemudi.png)
 
 *Uji kamera lintasan dari tahap pengembangan.*
