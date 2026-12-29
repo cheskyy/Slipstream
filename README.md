@@ -2,6 +2,14 @@
 
 **Terminal Sagara　/　BMW M2 F87　/　Blender 5.3.1**
 
+## Versi 15 · Garasi dan dermaga
+
+[Unduh animasi 2K · 2560 × 1440 · 60 detik · MP4 stereo · 111 MB](https://media.githubusercontent.com/media/cheskyy/Slipstream/main/Film/Render15/Slipstream-15-60s-2K.mp4)
+
+Peti kayu, kotak perkakas, drum oli, kerucut lalu lintas dan rambu melengkapi area servis dan jalur bongkar muat.
+
+Jalankan `git lfs pull` setelah mengkloning repositori, lalu buka [Slipstream-15.blend](Film/Slipstream-15.blend). Pertahankan Garasi-15.blend, Dermaga-15.blend dan folder Audio di dalam Film. Timeline Blender berdurasi 39 detik. Tempo gambar dan audio disesuaikan saat ekspor untuk menghasilkan video satu menit.
+
 ## Versi 14 · Pembalap dan kabin
 
 **39 detik · 975 frame · 25 fps · proyek UHD**
