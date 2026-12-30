@@ -1,4 +1,18 @@
-# Cadangan otomatis dan berkas sementara Blender
+# Arsip produksi lokal dan hasil ekspor
+/Film/
+/Ekspor/
+/Render/
+/Renders/
+/Output/
+/Outputs/
+/local/
+*.mp4
+*.mov
+*.m4a
+*.exr
+*.zip
+
+# Cadangan, cache, dan data sementara
 *.blend[0-9]*
 *.blend@
 *.blend~
@@ -6,33 +20,10 @@
 *.autosave
 *.tmp
 *.lock
-
-# Cache simulasi, hasil render dan ekspor lokal
 [Bb]lendcache_*/
 [Cc]ache/
 __pycache__/
-[Rr]ender/
-[Rr]enders/
-[Oo]utput/
-[Oo]utputs/
-/local/
-*.exr
-*.mp4
-*.mov
-
-# Sistem operasi
 .DS_Store
 ._*
 Thumbs.db
 Desktop.ini
-
-# Ekspor sementara dari penyuntingan film
-/Film/Edit/
-/Film/*.temp
-/Film/Slipstream-13-Gambar.zip
-
-/Film/Render14/
-/Film/Slipstream-14-Gambar.zip
-
-!/Film/V31/Sunting/*.mp4
-/Film/V31/Ekspor/

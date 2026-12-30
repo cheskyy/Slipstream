@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SLIPSTREAM — Terminal Sagara</title>
+<style>
+:root{--bg:#0b0f11;--raised:#12181b;--light:#edf1ef;--dim:#a3aeb1;--line:#2a3336;--mint:#98f2cc;--blue:#85c5ea;--red:#fc745c;--mono:"Cascadia Mono",Consolas,"Courier New",monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--light);background:var(--bg);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,a{font:inherit;color:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{padding:0;cursor:pointer;border:none;background:none}
+button:disabled{opacity:.38;cursor:auto}
+a{text-decoration:none}
+a:hover,button:hover:not(:disabled){color:var(--mint)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.wrap{width:min(94%,1480px);margin:auto}
+.top,.bar,.between,.actions,.logo,.btn,.controls,.stats,.spec,.branding,footer,.detail,.numbers,.mode,.chapter,.volume,.readout,.frameid{display:flex;align-items:center}
+.top,.between,footer,.detail{justify-content:space-between}
+.top{height:82px;border-bottom:1px solid var(--line);gap:12px}
+.logo{font-family:"Arial Black",Arial,sans-serif;letter-spacing:-1px;font-weight:1000;font-size:clamp(22px,2.25vw,31px);line-height:1;transform:skewX(-12deg)}
+.logo b{display:inline-block;height:.84em;width:.2em;margin-right:.11em;transform:skewX(-6deg);background:var(--blue)}
+.logo b:nth-child(2){background:var(--red)}
+.logo b:nth-child(3){background:var(--light);margin-right:.33em}
+.branding{gap:22px}
+.branding>span{color:var(--dim);font-size:13px;padding-left:20px;border-left:1px solid #455153}
+.actions{gap:10px}
+.btn{display:inline-flex;justify-content:center;gap:9px;font-weight:600;font-size:14px;line-height:1.2;border-radius:5px;min-height:40px;padding:0 15px;border:1px solid #394448;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.btn.primary,.circle{background:var(--mint);color:#0d1e1b;border-color:transparent}
+.btn.primary:hover,.circle:hover:not(:disabled){background:#c1ffe5;color:#0d1e1b}
+main{padding-top:27px}
+.folio{display:grid;grid-template-columns:minmax(0,2.57fr) minmax(308px,1fr);gap:clamp(20px,2.6vw,40px)}
+.player,.index{min-width:0}
+.playback{position:relative;background:#050607;border-radius:6px;overflow:hidden;aspect-ratio:2560/1088;display:grid;place-items:center;isolation:isolate}
+#still,video{display:block;position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+#screen:fullscreen{aspect-ratio:auto;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;border-radius:0;background:black}
+#screen:fullscreen .playback{width:100%;flex:1}
+#screen:fullscreen video,#screen:fullscreen #still{object-fit:contain}
+#screen:fullscreen .panel{padding:12px 24px 18px}
+.playback .label,.tag{background:rgba(8,13,15,.84);padding:5px 9px;border-radius:3px;font:600 11px/1.3 var(--mono);letter-spacing:.9px;text-transform:uppercase}
+.label{position:absolute;top:16px;left:18px;display:flex;align-items:center;gap:7px;color:white;pointer-events:none}
+.label i,.dot{display:inline-block;border-radius:50%;width:6px;height:6px;background:var(--mint)}
+.playback.loaded{cursor:pointer}
+.playback.loaded .label{display:none}
+.panel{padding:10px 0 1px}
+.rail{height:24px;position:relative;display:grid;align-items:center;cursor:pointer}
+.rail input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;width:100%;margin:0;z-index:2}
+.rail:focus-within{outline:1px solid var(--mint)}
+#segments{display:flex;gap:3px;position:absolute;inset:9px 0}
+#segments span{background:#374349;position:relative;border-radius:1px;overflow:hidden}
+#segments i{display:block;background:var(--mint);height:100%;width:0}
+#pin{position:absolute;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);background:var(--mint);border:2px solid #101719;box-shadow:0 0 0 1px var(--mint)}
+.bar{justify-content:space-between;gap:8px;min-height:46px}
+.controls,.stats{gap:9px}
+.icon,.circle{width:34px;height:36px;display:grid;place-items:center;flex:none}
+.circle{width:39px;height:39px;border-radius:50%;background:var(--mint)}
+.circle svg{width:19px;height:19px}
+#speed{font:600 14px var(--mono);width:46px}
+.readout,.numbers,.timecode,.num,.tag,.kicker,.frameid,.spec{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.readout{font-size:14px;color:var(--dim);gap:10px;margin-left:10px}
+#now{color:var(--mint)}
+#vol{width:65px;accent-color:var(--mint);cursor:pointer}
+.detail{gap:15px;padding:19px 0 0;margin-top:14px;border-top:1px solid var(--line)}
+.kicker,.spec{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+.kicker,.dim{color:var(--dim)}
+#chapterNo{color:var(--mint)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,2.3vw,36px);line-height:1.12;letter-spacing:-1px;font-weight:650;margin-top:5px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.5px;font-weight:640}
+.src{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0}
+.frameid{font-size:12px;color:var(--dim);gap:7px}
+.frameid span{color:var(--light)}
+#jumpto{font-size:13.5px;color:var(--mint);display:flex;gap:7px;align-items:center;font-weight:600}
+#jumpto svg{width:16px;height:16px}
+#jumpto:hover{text-decoration:underline}
+.index{display:flex;flex-direction:column;gap:0}
+.index .between{height:36px;align-items:flex-start}
+.numbers{font-size:12px;color:var(--dim);font-weight:500;letter-spacing:1px;padding-top:3px}
+#chapters{display:grid;grid-template-rows:repeat(6,minmax(55px,1fr));flex:1;gap:2px}
+.chapter{display:grid;grid-template-columns:clamp(75px,6vw,100px) minmax(0,1fr) 20px;width:100%;text-align:left;gap:13px;padding:10px 10px 10px 11px;border-bottom:1px solid #232c30;position:relative}
+.chapter:hover{background:#141c20}
+.chapter[aria-current=true]{background:#182823;border-color:#182823;border-radius:4px}
+.chapter[aria-current=true]:before{position:absolute;content:"";inset:7px auto 7px 0;width:3px;background:var(--mint)}
+.chapter[aria-current=true] strong,.chapter[aria-current=true] svg{color:var(--mint)}
+.chapter svg{color:#707e83;width:16px;height:16px}
+.chapter img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-radius:3px}
+.chapter strong{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.timecode{display:block;font-size:12px;color:var(--dim);margin-top:5px;line-height:1.25}
+.shots{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.shots .between{gap:10px;margin-bottom:14px}
+.shots small{color:var(--dim);font-size:13px}
+#frames{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:12px}
+.shot{text-align:left;position:relative;display:block}
+.shot img{display:block;border-radius:4px;width:100%;aspect-ratio:2.1;object-fit:cover}
+.shot[aria-current=true] img{outline:2px solid var(--mint);outline-offset:2px}
+.shot[aria-current=true] .timecode{color:var(--mint)}
+.shot .timecode{margin-top:9px}
+.shot .name{display:block;line-height:1.35;margin-top:3px;font-size:13.5px;font-weight:500}
+footer{padding:19px 0 30px;margin-top:29px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;gap:15px;flex-wrap:wrap}
+footer nav{display:flex;gap:21px;flex-wrap:wrap}
+#feedback{font-size:14px;margin:0 0 17px;color:#ffcaa8;background:#2b201d;padding:10px 12px;border-radius:4px}
+.loadhint{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.loadhint .file{font-weight:600;color:var(--mint)}
+.loadhint .file:hover{text-decoration:underline}
+dialog{background:#11181b;border:1px solid #344044;border-radius:8px;color:var(--light);padding:24px;width:min(94vw,480px)}
+dialog::backdrop{background:#000b}
+dialog p{margin:14px 0}
+dialog .actions{flex-wrap:wrap}
+@media(min-width:1450px){.chapter strong{font-size:17px}.chapter{padding:10px 15px;gap:17px}.index .between{height:42px}}
+@media(max-width:1100px){.branding>span,.loadhint{display:none}.chapter{gap:9px;padding:7px 9px}.folio{grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr)}.readout{font-size:12px;gap:7px;margin-left:5px}.controls,.stats{gap:3px}.index .between{height:34px}.chapter strong{font-size:14px}.detail{margin-top:10px;padding-top:14px}.frameid{font-size:11px}.spec{letter-spacing:.5px}}
+@media(max-width:860px){.wrap{width:92%}.top{height:68px}main{padding-top:18px}.folio{display:flex;gap:21px;flex-direction:column}.index{border-top:1px solid var(--line);padding-top:16px}#chapters{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}.chapter{min-height:65px}.shots{margin-top:18px;padding-top:15px}#frames{grid-template-columns:repeat(3,1fr);gap:16px 12px}.readout{font-size:13px}.controls{gap:5px}.btn{font-size:13px;min-height:38px;padding:0 12px}.panel{padding-top:6px}.shots small{font-size:12px}.chapter strong{font-size:15px}}
+@media(max-width:610px){.logo{font-size:21px}.top .btn{font-size:12.5px;padding:0 10px;gap:6px;min-height:34px}.top .actions{gap:6px}.top .pick{width:35px;padding:0}.top .pick span{display:none}.top .btn svg{width:15px;height:15px}#vol,.readout .total,.readout .divider{display:none}.bar{min-height:38px;gap:1px}.controls,.stats{gap:0}.icon{width:31px}.circle{width:33px;height:33px}.readout{margin-left:7px;gap:0;font-size:12px}.panel{padding-top:3px}.chapter{grid-template-columns:55px minmax(0,1fr);min-height:58px;padding:7px;gap:8px}.chapter svg{display:none}.chapter img{aspect-ratio:1.32}.chapter strong{font-size:13px}.chapter .timecode{font-size:11px}.detail{gap:9px;flex-wrap:wrap}h1{font-size:23px;letter-spacing:-.6px}.src{align-items:flex-start;gap:3px}.shots small{display:none}#frames{grid-template-columns:repeat(2,1fr)}.shot .name{font-size:13px}.shot .timecode{font-size:11px}footer{font-size:12px;gap:9px;margin-top:21px}footer nav{gap:14px}.playback .label{font-size:9px;left:9px;top:9px}.kicker{font-size:10px}.chapter .duration{display:none}.index h2,.shots h2{font-size:17px}}
+@media(max-width:375px){.logo{font-size:17px}.top .actions{gap:3px}.top .btn{font-size:11px}.chapter{grid-template-columns:1fr}.chapter img{display:none}.icon{width:28px}#speed{width:37px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="branding"><div class="logo" aria-label="Slipstream"><b></b><b></b><b></b>SLIPSTREAM</div><span>Terminal Sagara</span></div>
+  <div class="actions"><button class="btn pick" data-pick aria-label="Buka MP4 lokal" title="Pilih video dari perangkat ini"><i data-icon="folder"></i><span>Buka MP4</span></button>
+  <a class="btn primary" href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4"><i data-icon="down"></i> Unduh film 2K</a></div>
+</header>
+<main>
+  <input type="file" id="pick" accept="video/mp4,.mp4" hidden>
+  <p id="feedback" hidden role="status"></p>
+  <div class="folio">
+    <section class="player" aria-label="Pemutar dan cuplikan">
+      <div id="screen">
+        <div class="playback" id="media">
+          <img id="still" alt="">
+          <video playsinline preload="metadata" id="film" hidden></video>
+          <span class="label"><i></i> Galeri film</span>
+        </div>
+        <div class="panel">
+          <div class="rail"><div id="segments"></div><span id="pin"></span><input id="seek" type="range" min="1" max="2734" step="1" value="1723" aria-label="Pilih waktu film"></div>
+          <div class="bar">
+            <div class="controls">
+              <button class="icon" id="prev" title="Cuplikan sebelumnya" aria-label="Cuplikan sebelumnya"><i data-icon="prev"></i></button>
+              <button class="circle" id="play" aria-label="Putar film" title="Putar film"><i data-icon="play"></i></button>
+              <button class="icon" id="next" title="Cuplikan berikutnya" aria-label="Cuplikan berikutnya"><i data-icon="next"></i></button>
+              <div class="readout"><strong id="now"></strong><span class="divider">/</span><span class="total">01:49,36</span></div>
+            </div>
+            <div class="stats">
+              <span class="loadhint" id="hint"><button data-pick class="file">Buka MP4</button> untuk memutar</span>
+              <button id="speed" hidden title="Ubah kecepatan pemutaran" aria-label="Kecepatan pemutaran">1×</button>
+              <div class="volume" id="audio" hidden><button class="icon" id="mute" aria-label="Matikan suara"><i data-icon="sound"></i></button><input id="vol" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
+              <button class="icon" id="full" aria-label="Layar penuh" title="Layar penuh"><i data-icon="full"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="detail">
+        <div><div class="kicker"><span id="chapterNo"></span> &nbsp; / &nbsp; <span id="shotno"></span></div>
+        <h1 id="caption"></h1></div>
+        <div class="src"><a href="#" id="jumpto"></a><div id="source" class="frameid"></div></div>
+      </div>
+    </section>
+    <aside class="index">
+      <div class="between"><h2>Daftar adegan</h2><span class="numbers">01 — 06</span></div>
+      <div id="chapters"></div>
+    </aside>
+  </div>
+  <section class="shots"><div class="between"><h2 id="striptitle">Cuplikan</h2><small>Gunakan tombol ← dan → untuk berpindah</small></div><div id="frames"></div></section>
+</main>
+<footer><div>Jun 008 &nbsp; / &nbsp; Chelsea 010 &nbsp; · &nbsp; Pemodelan 3D</div><div class="spec">2K &nbsp; 25 FPS &nbsp; REV. 01</div><nav><a href="https://github.com/cheskyy/Slipstream/blob/v32.1/Panduan.md">Panduan Blender</a><a href="https://github.com/cheskyy/Slipstream/tree/v32.1/Kredit">Kredit</a><a href="https://github.com/cheskyy/Slipstream">GitHub ↗</a></nav></footer>
+</div>
+<dialog id="help"><div class="between"><h2>Putar film dari perangkatmu</h2><button id="close" class="icon" aria-label="Tutup"><i data-icon="cross"></i></button></div>
+<p>Unduh film 2K sekali, lalu pilih file <strong>SLIPSTREAM-32-2K-Rev1.mp4</strong>. Video diputar di perangkatmu dan tidak dikirim ke server.</p>
+<p class="dim">Kamu bisa langsung menjelajahi 34 cuplikan tanpa mengunduh video.</p>
+<div class="actions"><a class="btn" href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4"><i data-icon="down"></i>Unduh 325,2 MB</a><button class="btn primary" id="playfile" data-pick><i data-icon="folder"></i>Pilih MP4</button></div></dialog>
+<noscript>Aktifkan JavaScript untuk menjelajahi adegan atau <a href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4">unduh langsung filmnya</a>.</noscript>
+<script>
+const $=id=>document.getElementById(id);
+const icons={
+  folder:'<path d="M3 19V5h7l2 3h9v11zM3 11h18"/>',
+  down:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  full:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+  small:'<path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>',
+  play:'<path fill="currentColor" stroke="none" d="M6 3 21 12 6 21z"/>',
+  pause:'<path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/>',
+  next:'<path d="M19 5v14M5 5l10 7-10 7z"/>',
+  prev:'<path d="M5 5v14M19 5 9 12l10 7z"/>',
+  arrow:'<path d="m9 6 6 6-6 6"/>',
+  sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/>',
+  silent:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>',
+  cross:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+function ico(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=ico(el.dataset.icon));
+const groups=[{"start":1,"end":406,"title":"Garasi","active":"Dari garasi ke dermaga","cover":315},{"start":407,"end":760,"title":"Dermaga","active":"Putaran di dermaga","cover":738},{"start":761,"end":1036,"title":"Kabin & kota","active":"Menuju pusat kota","cover":873},{"start":1037,"end":1562,"title":"Persimpangan","active":"Patroli mulai mengejar","cover":1065},{"start":1563,"end":2088,"title":"Pengejaran","active":"Pengejaran di tengah kota","cover":1723},{"start":2089,"end":2734,"title":"Drift & penutup","active":"Menghindari truk","cover":2134}];
+const frames=[{"g":0,"name":"Pantulan lampu pada pintu","f":48,"img":"Galeri/0048.jpg"},{"g":0,"name":"Kaca depan","f":98,"img":"Galeri/0098.jpg"},{"g":0,"name":"BMW dari atas","f":154,"img":"Galeri/0154.jpg"},{"g":0,"name":"Lampu depan menyala","f":275,"img":"Galeri/0275.jpg"},{"g":0,"name":"Sebelum berangkat","f":315,"img":"Galeri/0315.jpg"},{"g":0,"name":"Pintu garasi terbuka","f":380,"img":"Galeri/0380.jpg"},{"g":1,"name":"Melewati ambang pintu","f":477,"img":"Galeri/0477.jpg"},{"g":1,"name":"Menghadap derek pelabuhan","f":565,"img":"Galeri/0565.jpg"},{"g":1,"name":"Putaran di dermaga","f":690,"img":"Galeri/0690.jpg"},{"g":1,"name":"Asap di atas jejak ban","f":738,"img":"Galeri/0738.jpg"},{"g":2,"name":"Pengemudi di hanggar","f":873,"img":"Galeri/0873.jpg"},{"g":2,"name":"Pantulan kota pada visor","f":911,"img":"Galeri/0911.jpg"},{"g":2,"name":"BMW memasuki kota","f":993,"img":"Galeri/0993.jpg"},{"g":3,"name":"Simpang dari udara","f":1065,"img":"Galeri/1065.jpg"},{"g":3,"name":"Melintas di antara gedung","f":1145,"img":"Galeri/1145.jpg"},{"g":3,"name":"Lampu penyeberangan","f":1286,"img":"Galeri/1286.jpg"},{"g":3,"name":"Rotator patroli","f":1353,"img":"Galeri/1353.jpg"},{"g":3,"name":"Dari depan BMW","f":1440,"img":"Galeri/1440.jpg"},{"g":4,"name":"Tekanan turbo","f":1578,"img":"Galeri/1578.jpg"},{"g":4,"name":"Panel instrumen","f":1619,"img":"Galeri/1619.jpg"},{"g":4,"name":"Patroli mengejar BMW","f":1723,"img":"Galeri/1723.jpg"},{"g":4,"name":"Menikung di zebra cross","f":1870,"img":"Galeri/1870.jpg"},{"g":4,"name":"Keluar tikungan","f":1972,"img":"Galeri/1972.jpg"},{"g":4,"name":"Jarak kedua mobil menyempit","f":2015,"img":"Galeri/2015.jpg"},{"g":5,"name":"Patroli mengerem","f":2109,"img":"Galeri/2109.jpg"},{"g":5,"name":"Drift menghindari truk","f":2134,"img":"Galeri/2134.jpg"},{"g":5,"name":"Celah di depan gril","f":2174,"img":"Galeri/2174.jpg"},{"g":5,"name":"Patroli mulai oleng","f":2224,"img":"Galeri/2224.jpg"},{"g":5,"name":"Mobil terguling","f":2240,"img":"Galeri/2240.jpg"},{"g":5,"name":"Benturan di simpang","f":2277,"img":"Galeri/2277.jpg"},{"g":5,"name":"Kilatan di balik truk","f":2281,"img":"Galeri/2281.jpg"},{"g":5,"name":"Asap memenuhi simpang","f":2310,"img":"Galeri/2310.jpg"},{"g":5,"name":"BMW menjauh","f":2342,"img":"Galeri/2342.jpg"},{"g":5,"name":"Arus bulevar","f":2409,"img":"Galeri/2409.jpg"}];
+const player=$('film'),seek=$('seek'),end=2734, fps=25;
+const chapterList=$('chapters'), strip=$('frames'), current=$('caption');
+const pad=n=>String(n).padStart(2,'0');
+function stamp(f,short=false){
+  const t=(f-1)*4;
+  return pad(Math.floor(t/6000))+':'+pad(Math.floor(t/100)%60)+(short?'':','+pad(t%100));
+}
+const nearest=(n,items)=>items.reduce((a,b)=>Math.abs(a.f-n)<=Math.abs(b.f-n)?a:b);
+let frame=1723, chosen=null, chapter=-1, loaded=false, blob=null, going=false, loop=0, touched=false;
+const related=gi=>frames.filter(v=>v.g===gi);
+function srcAt(f) {
+  if(f<=406)return [0,f];
+  if(f<457||f>=2496||(f>591&&f<653))return [-1,'Judul dan kredit'];
+  if(f<653)return [1,Math.min(f,588)];
+  if(f<761)return [1,Number((653+(f-653)*97/107).toFixed(2)).toLocaleString('id-ID',{useGrouping:false})];
+  if(f<771)return [2,f-10];
+  if(f<783)return [4,f+336];
+  if(f<795)return [4,f+1158];
+  if(f<798)return f===796?[4,1954]:[2,788];
+  if(f<=949)return [2,f-10];
+  if(f<=1036)return [3,f-10];
+  return f<=2383?[4,f]:[5,f];
+}
+function region(f){return groups.findIndex(g=>g.end>=f)}
+groups.forEach((g,i)=>{
+  const btn=document.createElement('button');
+  const preview=frames.find(q=>q.f===g.cover);
+  btn.className='chapter';
+  btn.innerHTML='<img alt="" src="'+preview.img+'"><div><strong>'+g.title+'</strong><span class="timecode">'+stamp(g.start,true)+'<span class="duration"> – '+stamp(g.end+1,true)+'</span></span></div>'+ico('arrow');
+  btn.onclick=()=>jump(loaded?g.start:preview.f);
+  chapterList.append(btn);
+  const span=document.createElement('span');
+  span.style.flex=String(g.end+1-g.start);
+  span.innerHTML='<i></i>';
+  $('segments').append(span);
+});
+function populate(i){
+  strip.replaceChildren();
+  const a=related(i);
+  strip.style.setProperty('--count',a.length);
+  $('striptitle').textContent='Cuplikan · '+groups[i].title;
+  a.forEach(o=>{
+    const b=document.createElement('button');b.className='shot';
+    b.innerHTML='<img alt="" src="'+o.img+'"><span class="timecode">'+stamp(o.f)+'</span><span class="name">'+o.name+'</span>';
+    b.dataset.frame=o.f;b.onclick=()=>jump(o.f);
+    strip.append(b);
+  });
+  [...chapterList.children].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+}
+function draw(f,force=false){
+  f=Math.max(1,Math.min(end,Math.round(f)));
+  let i=region(f);
+  const o=nearest(f,related(i));
+  if(!loaded) f=o.f;
+  if(f===frame&&!force&&chosen===o)return;
+  frame=f;
+  if(chapter!==i||force){chapter=i;populate(i)}
+  if(chosen!==o||force){
+    chosen=o;
+    $('still').src=o.img;$('still').alt=o.name;
+    $('chapterNo').textContent=pad(i+1)+'  '+groups[i].title;
+    [...strip.children].forEach(b=>b.setAttribute('aria-current',String(+b.dataset.frame===o.f)));
+  }
+  current.textContent=loaded?groups[chapter].active:o.name;
+  $('shotno').textContent='F '+String(frame).padStart(4,'0');
+  $('now').textContent=stamp(frame);
+  seek.value=frame;seek.setAttribute('aria-valuetext',stamp(frame));
+  $('pin').style.left=((frame-1)/(end-1)*100)+'%';
+  groups.forEach((g,j)=>$('segments').children[j].firstElementChild.style.width=Math.max(0,Math.min(100,(frame-g.start)*100/(g.end-g.start)))+'%');
+  const [s,n]=srcAt(frame);
+  const a=$('jumpto');
+  if(s<0){
+    current.textContent=frame>=2496?'Judul penutup dan kredit':'Judul pembuka';
+    a.href='https://github.com/cheskyy/Slipstream/releases/download/v32.1/Sunting-32.blend';a.innerHTML=ico('down')+' Unduh linimasa';
+    $('source').textContent='Sunting-32.blend';
+  } else {
+    const item=[{"label":"Garasi","url":"https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Garasi-27.zip","size":"150,2 MB"},{"label":"Dermaga","url":"https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-Dermaga-Rev1.zip","size":"146,9 MB"},{"label":"Kabin","url":"https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Kabin-27.zip","size":"324,6 MB"},{"label":"Kota","url":"https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Kota-28.zip","size":"375,1 MB"},{"label":"Simpang","url":"https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-Simpang-Rev1.zip","size":"555,8 MB"},{"label":"Akhir","url":"https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Akhir-29.zip","size":"338,3 MB"}];
+    let ref=item[s];
+    if(a.dataset.part!==String(s)||force||!a.href.endsWith('.zip')){
+      a.href=ref.url;a.innerHTML=ico('down')+' Unduh '+ref.label+' · '+ref.size;a.dataset.part=s;
+    }
+    $('source').innerHTML='Frame sumber <span>'+n+'</span>';
+  }
+  $('prev').disabled=frame<=frames[0].f;
+  $('next').disabled=frame>=frames[frames.length-1].f;
+}
+function jump(f) {
+  touched=true;
+  if(loaded)player.currentTime=(f-.75)/fps;
+  draw(f);
+}
+function hop(direction){
+  const next=direction>0?frames.find(o=>o.f>frame):frames.slice().reverse().find(o=>o.f<frame);
+  if(next)jump(next.f);
+}
+function setStatus(text=''){$('feedback').textContent=text;$('feedback').hidden=!text}
+function setVideo(value){
+  loaded=value;player.hidden=!value;$('still').hidden=value;
+  $('media').classList.toggle('loaded',value);
+  $('audio').hidden=$('speed').hidden=!value;
+  $('hint').hidden=value;
+  draw(frame,true);
+}
+function tick(){
+  draw(Math.floor(player.currentTime*fps+.0005)+1);
+  if(!player.paused)loop=requestAnimationFrame(tick);
+}
+function toggle(){
+  if(!loaded){$('help').showModal();return}
+  if(player.paused)player.play().catch(()=>setStatus('Video belum bisa diputar. Pilih MP4 2K dari rilis ini.'));
+  else player.pause();
+}
+function state(){
+  const label=player.paused?'Putar film':'Jeda';
+  $('play').setAttribute('aria-label',label);$('play').title=label;$('play').innerHTML=ico(player.paused?'play':'pause');
+  cancelAnimationFrame(loop);if(loaded)tick();
+}
+player.onplay=state;player.onpause=state;player.onended=state;
+player.onseeked=()=>{if(loaded&&player.paused)draw(Math.floor(player.currentTime*fps+.0005)+1)};
+player.onloadedmetadata=()=>{
+  if(!Number.isFinite(player.duration)||Math.abs(player.duration-end/fps)>.05||player.videoWidth!==2560||player.videoHeight!==1440){
+    setStatus('Pilih SLIPSTREAM-32-2K-Rev1.mp4 agar waktu dan nomor frame sesuai.');
+    setVideo(false);return;
+  }
+  setStatus();
+  frame=touched?frame:1;
+  setVideo(true);
+  player.currentTime=(frame-.75)/fps;
+  if(going){going=false;toggle()}
+};
+player.onerror=()=>{if(blob)setStatus('Video belum bisa dibuka. Pilih MP4 master dari rilis 2K.');setVideo(false)};
+$('pick').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  e.target.value='';
+  if(f.size!==325205592){setStatus('Gunakan file SLIPSTREAM-32-2K-Rev1.mp4 berukuran 325,2 MB agar linimasa sesuai.');return}
+  if(blob)URL.revokeObjectURL(blob);
+  blob=URL.createObjectURL(f);
+  player.src=blob;player.load();
+};
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+  going=b.id==='playfile';$('help').close();$('pick').click();
+});
+$('close').onclick=()=>$('help').close();
+$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
+$('play').onclick=toggle;player.onclick=toggle;
+$('seek').oninput=e=>jump(+e.target.value);
+$('vol').oninput=e=>{player.volume=+e.target.value;player.muted=player.volume===0};
+$('mute').onclick=()=>{if(!player.volume)player.volume=1;player.muted=!player.muted};
+player.onvolumechange=()=>{
+  const muted=player.muted||player.volume===0;
+  $('vol').value=muted?0:player.volume;
+  $('mute').innerHTML=ico(muted?'silent':'sound');
+  $('mute').setAttribute('aria-label',muted?'Aktifkan suara':'Matikan suara');
+};
+$('speed').onclick=()=>{
+  const speeds=[.25,.5,1,1.5,2];
+  player.playbackRate=speeds[(speeds.indexOf(player.playbackRate)+1)%speeds.length];
+  $('speed').textContent=player.playbackRate+'×';
+};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen()};
+document.onfullscreenchange=()=>$('full').innerHTML=ico(document.fullscreenElement?'small':'full');
+document.addEventListener('keydown',e=>{
+  if($('help').open||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+  if(e.code==='Space'&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();toggle()}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();const step=e.key==='ArrowRight'?1:-1;
+    if(loaded){player.pause();jump(Math.max(1,Math.min(end,frame+step)))}else hop(step);
+  }
+});
+draw(frame,true);
+</script>
+</body>
+</html>

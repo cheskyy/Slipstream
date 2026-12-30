@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="138" viewBox="0 0 1440 138" role="img" aria-labelledby="title desc">
+  <title id="title">SLIPSTREAM</title>
+  <desc id="desc">Terminal Sagara. Film animasi 3D, 2K, 25 fps.</desc>
+  <rect width="1440" height="138" rx="8" fill="#0b0f11"/>
+  <g transform="translate(52,37) skewX(-17)">
+    <path fill="#85c5ea" d="M0 0H14V64H0z"/>
+    <path fill="#fc745c" d="M23 0H37V64H23z"/>
+    <path fill="#edf1ef" d="M46 0H60V64H46z"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text transform="translate(126 101) skewX(-12)" fill="#f0f4f4" font-size="90" letter-spacing="-3" font-weight="1000" textLength="565" lengthAdjust="spacingAndGlyphs">SLIPSTREAM</text>
+    <path d="M739 39v61" stroke="#425155" stroke-width="2"/>
+    <text x="780" y="80" fill="#b6c2c3" font-size="31" font-weight="500" letter-spacing="1">Terminal Sagara</text>
+  </g>
+  <g text-anchor="end" font-family="Consolas,monospace" font-size="24" font-weight="bold" letter-spacing="2">
+    <text x="1390" y="61" fill="#98f2cc">2K / 25 FPS</text>
+    <text x="1390" y="97" fill="#a3aeb1">01:49,36</text>
+  </g>
+</svg>

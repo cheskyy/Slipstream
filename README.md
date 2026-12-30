@@ -1,205 +1,107 @@
-# SLIPSTREAM
+![SLIPSTREAM · Terminal Sagara · Film animasi 3D](Galeri/Slipstream.svg)
 
-**Terminal Sagara · BMW M2 F87 · Final Project Pemodelan 3D**
+[![BMW M2 dikejar mobil patroli di pusat kota. Klik untuk mengunduh film 2K.](Galeri/1723.jpg)](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4)
 
-[![Kemudi dan ban depan](Film/V31/Galeri/0345.jpg)](Film/V31/Galeri/0345.jpg)
+<p align="center">
+  <a href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4"><strong>↓ Unduh film 2K · 325,2 MB</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-Interaktif.html"><strong>↓ Pemutar interaktif</strong></a> &nbsp; · &nbsp;
+  <a href="Panduan.md"><strong>Panduan Blender</strong></a>
+</p>
 
-**Jun · NRP 008**　 /　 **Chelsea · NRP 010**
+Sebuah BMW M2 keluar dari garasi di Terminal Sagara. Pengejaran berlanjut ke pusat kota, sampai sebuah truk memotong jalur di persimpangan.
 
-Pintu hanggar terangkat. BMW M2 meluncur ke dermaga, meninggalkan lingkaran bekas ban, lalu masuk ke tengah kota. Di persimpangan terakhir, sebuah truk memotong jalurnya.
+**Final Project Pemodelan 3D** · Jun (008) dan Chelsea (010)<br>
+Blender 5.3.1 · 2560 × 1440 · 25 fps · Audio stereo · 1 menit 49,36 detik
 
-[**Unduh film V31 · 720p · 1 menit 49,36 detik**](https://github.com/cheskyy/Slipstream/releases/download/v31/SLIPSTREAM-31-720p.mp4) · [Proyek Blender](Film/V31/) · [34 cuplikan](Film/V31/Galeri.md) · [Kredit](Film/V31/Kredit.md)
+## Mulai di sini
 
-Film memuat kilatan lampu patroli dan ledakan.
-
-## Versi 31 · Dari hanggar ke kota
-
-
-| Pantulan di kaca depan · 3,88 dtk | Menuju ambang pintu · 15,28 dtk |
+| Aku ingin… | Langkah pertama |
 | --- | --- |
-| [![Pantulan di kaca depan](Film/V31/Galeri/0098.jpg)](Film/V31/Galeri/0098.jpg) | [![Menuju ambang pintu](Film/V31/Galeri/0383.jpg)](Film/V31/Galeri/0383.jpg) |
+| Menonton film | [Unduh MP4](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4) dan buka di pemutar video biasa. |
+| Menjelajahi adegan | [Unduh pemutar HTML](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-Interaktif.html). Buka di browser untuk melihat 34 cuplikan. Klik **Buka MP4** untuk memutar film dari perangkatmu. |
+| Mengubah kamera atau model | [Pilih satu paket adegan](Panduan.md#unduh-adegan), ekstrak ZIP, lalu buka file Blender di dalamnya. |
+| Memotong video | Simpan [Sunting-32.blend](https://github.com/cheskyy/Slipstream/releases/download/v32.1/Sunting-32.blend) dan [MP4](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4) di folder yang sama. [Cara menyunting](Panduan.md#sunting-video) |
 
-| Drift di dermaga · 28,04 dtk | Pengemudi dan kabin · 33,20 dtk |
+## Jelajahi enam adegan
+
+Klik judul untuk membuka gambar, memilih paket 3D, dan melihat contoh frame. Untuk mencoba render pertama, mulai dari **Garasi**.
+
+<details>
+<summary><strong>01 &nbsp; Garasi</strong> &nbsp; · &nbsp; 00:00</summary>
+
+| BMW sebelum berangkat | Ambang pintu garasi |
 | --- | --- |
-| [![Drift di dermaga](Film/V31/Galeri/0702.jpg)](Film/V31/Galeri/0702.jpg) | [![Pengemudi dan kabin](Film/V31/Galeri/0831.jpg)](Film/V31/Galeri/0831.jpg) |
+| [![BMW sebelum berangkat](Galeri/0315.jpg)](Galeri/0315.jpg) | [![Ambang pintu garasi](Galeri/0380.jpg)](Galeri/0380.jpg) |
 
-| Masuk pusat kota · 39,76 dtk | Persimpangan dari atas · 42,36 dtk |
-| --- | --- |
-| [![Masuk pusat kota](Film/V31/Galeri/0995.jpg)](Film/V31/Galeri/0995.jpg) | [![Persimpangan dari atas](Film/V31/Galeri/1060.jpg)](Film/V31/Galeri/1060.jpg) |
+Buka `Garasi-27.blend` dan pilih frame **315**. Tekan **F12** untuk merender gambar di sebelah kiri.
 
-| Rotator patroli · 53,84 dtk | Patroli berbelok · 56,12 dtk |
-| --- | --- |
-| [![Rotator patroli](Film/V31/Galeri/1347.jpg)](Film/V31/Galeri/1347.jpg) | [![Patroli berbelok](Film/V31/Galeri/1404.jpg)](Film/V31/Galeri/1404.jpg) |
-
-| Pengejaran dari trotoar · 73,04 dtk | Sayap belakang · 78,84 dtk |
-| --- | --- |
-| [![Pengejaran dari trotoar](Film/V31/Galeri/1827.jpg)](Film/V31/Galeri/1827.jpg) | [![Sayap belakang](Film/V31/Galeri/1972.jpg)](Film/V31/Galeri/1972.jpg) |
-
-[![Drift di depan truk](Film/V31/Galeri/2134.jpg)](Film/V31/Galeri/2134.jpg)
-
-*Detik 85,32 · BMW meluncur menyamping di depan truk.*
-
-
-| Jarak ban dan bumper · 86,92 dtk | Benturan · 91,04 dtk |
-| --- | --- |
-| [![Jarak ban dan bumper](Film/V31/Galeri/2174.jpg)](Film/V31/Galeri/2174.jpg) | [![Benturan](Film/V31/Galeri/2277.jpg)](Film/V31/Galeri/2277.jpg) |
-
-| Bulevar · 96,32 dtk | Sorot terakhir · 99,04 dtk |
-| --- | --- |
-| [![Bulevar](Film/V31/Galeri/2409.jpg)](Film/V31/Galeri/2409.jpg) | [![Sorot terakhir](Film/V31/Galeri/2477.jpg)](Film/V31/Galeri/2477.jpg) |
-
-Buka [Sunting-31.blend](Film/V31/Sunting-31.blend) di Blender 5.3.1 setelah mengunduh folder V31 beserta isinya. Linimasa berisi 43 klip dan satu trek stereo. [Petunjuk membuka proyek](Film/V31/README.md).
-
-[Unduh enam adegan 3D V31](https://github.com/cheskyy/Slipstream/releases/tag/v31-blender) · [Panduan render dan daftar frame](Film/V31/README.md#adegan-3d)
-
-## Arsip pengembangan
-
-## Versi 15 · Garasi dan dermaga
-
-[Unduh animasi 2K · 2560 × 1440 · 60 detik · MP4 stereo · 111 MB](https://media.githubusercontent.com/media/cheskyy/Slipstream/main/Film/Render15/Slipstream-15-60s-2K.mp4)
-
-Peti kayu, kotak perkakas, drum oli, kerucut lalu lintas dan rambu melengkapi area servis dan jalur bongkar muat.
-
-Jalankan `git lfs pull` setelah mengkloning repositori, lalu buka [Slipstream-15.blend](Film/Slipstream-15.blend). Pertahankan Garasi-15.blend, Dermaga-15.blend dan folder Audio di dalam Film. Timeline Blender berdurasi 39 detik. Tempo gambar dan audio disesuaikan saat ekspor untuk menghasilkan video satu menit.
-
-## Versi 14 · Pembalap dan kabin
-
-**39 detik · 975 frame · 25 fps · proyek UHD**
-
-[Unduh animasi lengkap · MP4 HD 720p · 35 MB](https://github.com/cheskyy/Slipstream/raw/refs/heads/main/Film/Render14/Slipstream-14-HD.mp4)
-
-Pembalap membuka pintu, masuk, menurunkan kaca dan mengemudi ke dermaga. Setelah putaran terakhir, ia berhenti dan keluar dari BMW. Warna helm dan setelan mengikuti cat biru petrol mobil.
-
-[Petunjuk dan kontrol](Film/Panduan-14.md) · [Timeline film](Film/Slipstream-14.blend) · [Garasi](Film/Garasi-14.blend) · [Dermaga](Film/Dermaga-14.blend) · [Notebook gambar](Film/Gambar-14-T4.ipynb)
-
-| Kabin · frame 264 | Dermaga · frame 974 |
-| --- | --- |
-| [![Sarung tangan dan setelan di kabin](Film/Pratinjau-14/264.png)](Film/Pratinjau-14/264.png) | [![Pembalap dan BMW di Terminal Sagara](Film/Pratinjau-14/974.png)](Film/Pratinjau-14/974.png) |
-
-Ambil seluruh proyek dengan Git LFS. Buka berkas adegan untuk mengatur **KONTROL • Pintu & Kaca**. Buka timeline untuk merender film. Sumber versi 13 dan pratinjaunya tetap tersedia di bawah.
-
-Model [Racer](https://sketchfab.com/3d-models/racer-719cc1246f5642fbbd8512108f114028) karya Luqman.artwork menggunakan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rig, warna, detail pakaian dan gerakan ditambahkan dalam versi 14.
-
-## Versi 13 · Potongan awal
-
-[![BMW M2 meluncur di depan kontainer dengan asap ban di belakang](Film/Galeri/P04-Kemudi.png)](Film/Galeri/P04-Kemudi.png)
-
-*Uji kamera lintasan dari tahap pengembangan.*
-
-Pintu hanggar terangkat. BMW keluar ke dermaga, melintas di depan kamera, lalu berputar di antara deretan kontainer. Potongan pertama berdurasi **30 detik** dengan 750 frame pada 25 fps.
-
-[Galeri versi 13](#galeri-versi-13) · [Galeri HD](#galeri-hd) · [Membuka proyek](#membuka-proyek) · [Tata suara](#membandingkan-suara) · [Panduan adegan](Film/Baca.md)
-
-## Galeri versi 13
-
-Klik gambar untuk membuka PNG. Urutan ini menggabungkan uji awal dan revisi kamera versi 13. Waktu dihitung dari frame pertama.
-
-### Hanggar 08
-
-| Pantulan pintu · 1,36 dtk | Cahaya di kaca depan · 3,88 dtk |
-| :--- | :--- |
-| [![Pantulan pintu · 1,36 dtk](Film/Pratinjau/35.png)](Film/Pratinjau/35.png) | [![Cahaya di kaca depan · 3,88 dtk](Film/Pratinjau/98.png)](Film/Pratinjau/98.png) |
-
-| Lantai inspeksi · 6,44 dtk | Starter · 11,28 dtk |
-| :--- | :--- |
-| [![Lantai inspeksi · 6,44 dtk](Film/Pratinjau/162.png)](Film/Pratinjau/162.png) | [![Starter · 11,28 dtk](Film/Pratinjau/283.png)](Film/Pratinjau/283.png) |
-
-| Roda depan · 12,44 dtk | Kemudi berbelok · 14,08 dtk |
-| :--- | :--- |
-| [![Roda depan · 12,44 dtk](Film/Pratinjau/312.png)](Film/Pratinjau/312.png) | [![Kemudi berbelok · 14,08 dtk](Film/Pratinjau/353.png)](Film/Pratinjau/353.png) |
-
-### Keluar dari garasi
-
-[![BMW melewati ambang hanggar pada detik 15,40](Film/Pratinjau/386.png)](Film/Pratinjau/386.png)
-
-*15,40 detik · Cahaya dermaga menyapu bodi saat roda depan melewati ambang.*
-
-| Menuju dermaga · 16,08 dtk | Melewati pilar · 19,20 dtk |
-| :--- | :--- |
-| [![Menuju dermaga · 16,08 dtk](Film/Pratinjau/403.png)](Film/Pratinjau/403.png) | [![Melewati pilar · 19,20 dtk](Film/Pratinjau/481.png)](Film/Pratinjau/481.png) |
-
-### Drift
-
-| Lintasan samping · 20,28 dtk | Awal putaran · 26,32 dtk |
-| :--- | :--- |
-| [![Lintasan samping · 20,28 dtk](Film/Pratinjau/508.png)](Film/Pratinjau/508.png) | [![Awal putaran · 26,32 dtk](Film/Pratinjau/659.png)](Film/Pratinjau/659.png) |
-
-| Perpindahan beban · 28,16 dtk | Jejak ban · 29,76 dtk |
-| :--- | :--- |
-| [![Perpindahan beban · 28,16 dtk](Film/Pratinjau/705.png)](Film/Pratinjau/705.png) | [![Jejak ban · 29,76 dtk](Film/Pratinjau/745.png)](Film/Pratinjau/745.png) |
-
-## Galeri HD
-
-Render pengembangan pada **1920 × 816**. Gambar sampul dan dua belas gambar berikut berasal dari uji garasi versi 9 dan dermaga versi 10. Bentuk sayap, posisi kamera dan jalur mobil berbeda dari versi 13.
-
-<details open>
-<summary><strong>Uji material dan pencahayaan hanggar</strong></summary>
-
-| Cat metalik | Pantulan plafon |
-| :--- | :--- |
-| [![Cat metalik](Film/Galeri/G01-Pintu.png)](Film/Galeri/G01-Pintu.png) | [![Pantulan plafon](Film/Galeri/G02-Kaca.png)](Film/Galeri/G02-Kaca.png) |
-
-| Atap dari atas | Fokus ke pilar 08 |
-| :--- | :--- |
-| [![Atap dari atas](Film/Galeri/G03-Atap.png)](Film/Galeri/G03-Atap.png) | [![Fokus ke pilar 08](Film/Galeri/G04-Pilar.png)](Film/Galeri/G04-Pilar.png) |
-
-| Rangka lift | Sudut rendah |
-| :--- | :--- |
-| [![Rangka lift](Film/Galeri/G05-Starter.png)](Film/Galeri/G05-Starter.png) | [![Sudut rendah](Film/Galeri/G06-Roda.png)](Film/Galeri/G06-Roda.png) |
+[**Unduh Garasi · ZIP 150,2 MB**](https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Garasi-27.zip) · [Panduan render](Panduan.md#render-satu-gambar)
 
 </details>
 
-<details open>
-<summary><strong>Uji kamera luar dan asap ban</strong></summary>
+<details>
+<summary><strong>02 &nbsp; Dermaga</strong> &nbsp; · &nbsp; 00:18</summary>
 
-| Garis cahaya di pintu | Hanggar terbuka |
-| :--- | :--- |
-| [![Garis cahaya di pintu](Film/Galeri/G07-Ambang.png)](Film/Galeri/G07-Ambang.png) | [![Hanggar terbuka](Film/Galeri/G08-Dermaga.png)](Film/Galeri/G08-Dermaga.png) |
+| BMW melewati kontainer | Putaran dan jejak ban |
+| --- | --- |
+| [![BMW melewati kontainer](Galeri/0477.jpg)](Galeri/0477.jpg) | [![Putaran dan jejak ban](Galeri/0738.jpg)](Galeri/0738.jpg) |
 
-| Roda melewati gerbang | Akselerasi |
-| :--- | :--- |
-| [![Roda melewati gerbang](Film/Galeri/P01-Gerbang.png)](Film/Galeri/P01-Gerbang.png) | [![Akselerasi](Film/Galeri/P02-Akselerasi.png)](Film/Galeri/P02-Akselerasi.png) |
+Buka `Dermaga-27-Rev1.blend`. Coba frame **694** untuk melihat jejak ban dari atas. Di film, gerakan ini diperlambat.
 
-| Putaran dari atas | Asap dari roda belakang |
-| :--- | :--- |
-| [![Putaran dari atas](Film/Galeri/P03-Putaran.png)](Film/Galeri/P03-Putaran.png) | [![Asap dari roda belakang](Film/Galeri/P05-Asap.png)](Film/Galeri/P05-Asap.png) |
+[**Unduh Dermaga · ZIP 146,9 MB**](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-Dermaga-Rev1.zip) · [Panduan render](Panduan.md#render-satu-gambar)
 
 </details>
 
-## Membuka proyek
+<details>
+<summary><strong>03 &nbsp; Kabin</strong> &nbsp; · &nbsp; 00:30</summary>
 
-Petunjuk berikut untuk versi 13.
-
-Dua file adegan memakai [Git LFS](https://git-lfs.com/). Untuk salinan baru, jalankan perintah berikut dari folder tempat proyek akan disimpan.
-
-```sh
-git lfs install
-git clone https://github.com/cheskyy/Slipstream.git Slipstream
-cd Slipstream
-git lfs pull
-```
-
-Kalau sudah punya salinan repo, simpan pekerjaan lokal lebih dulu. Di folder repo, jalankan `git lfs install`, `git pull --ff-only`, lalu `git lfs pull`. Pastikan kedua file adegan berukuran sekitar 140 MB.
-
-Buka **`Film/Slipstream-13.blend`** untuk menyunting potongan kamera, dua kartu judul dan sepuluh jalur audio. Pertahankan susunan folder `Film` saat menyalin proyek agar tautan antarberkas tetap berfungsi.
-
-| Berkas | Isi |
+| Pengemudi di hanggar | Suasana kabin di kota |
 | --- | --- |
-| [Garasi-13.blend](Film/Garasi-13.blend) | Frame 1–406. Pintu hanggar, starter, gerak kemudi dan lintasan keluar. |
-| [Dermaga-13.blend](Film/Dermaga-13.blend) | Frame 457–750. Kamera samping, gerak roda, drift dan asap ban. |
-| [Lihat.html](Film/Lihat.html) | Buka dari komputer setelah mengunduh proyek. Pilih empat gambar uji dan bandingkan tiga versi audio pada waktu yang sama. |
-| [Gambar-T4.ipynb](Film/Gambar-T4.ipynb) | Render gambar uji di Colab dengan GPU T4. Unggah satu atau kedua file adegan dari folder `Film`. |
+| [![Pengemudi di hanggar](Galeri/0873.jpg)](Galeri/0873.jpg) | [![Suasana kabin di kota](Galeri/0911.jpg)](Galeri/0911.jpg) |
 
-[Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/Slipstream/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
+Buka `Kabin-27.blend`. Frame **863** di Blender sesuai dengan frame **873** di film.
 
-## Membandingkan suara
+[**Unduh Kabin · ZIP 324,6 MB**](https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Kabin-27.zip) · [Panduan render](Panduan.md#render-satu-gambar)
 
-Mulai dari detik 24 untuk mendengarkan pengereman, perpindahan gigi dan awal selip.
+</details>
 
-- [Master](Film/Audio/Master.wav) memuat audio yang sama dengan campuran sepuluh jalur di timeline.
-- [Drift Plus](Film/Audio/Drift-Plus.wav) menonjolkan mesin dan ban pada lima detik terakhir.
-- [Tanpa musik](Film/Audio/Tanpa-Musik.wav) memperdengarkan ambience hanggar, mesin, suara ban dan pantulan di dermaga.
+<details>
+<summary><strong>04 &nbsp; Kota</strong> &nbsp; · &nbsp; 00:37</summary>
 
-## Kredit
+| Lampu depan BMW | Simpang dari udara |
+| --- | --- |
+| [![Lampu depan BMW](Galeri/0993.jpg)](Galeri/0993.jpg) | [![Simpang dari udara](Galeri/1065.jpg)](Galeri/1065.jpg) |
 
-Model dasar [BMW M2](https://sketchfab.com/3d-models/bmw-m2-394feedd0a0742c595917c7b0f6edcad) karya Manuel Contento digunakan dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tim menyesuaikan bodi, material, aero, kabin, suspensi dan rig roda. Lihat [sumber model dan tekstur](Film/Baca.md#bmw-m2) serta [kredit rekaman dan status lisensi](Film/Audio/Catatan.md) sebelum mendistribusikan ulang aset.
+Buka `Kota-28.blend` di frame **983** untuk gambar kiri. Tampilan udara di kanan berasal dari [Simpang](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-Simpang-Rev1.zip) di frame **1065**.
+
+[**Unduh Kota · ZIP 375,1 MB**](https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Kota-28.zip) · [Panduan render](Panduan.md#render-satu-gambar)
+
+</details>
+
+<details>
+<summary><strong>05 &nbsp; Simpang dan pengejaran</strong> &nbsp; · &nbsp; 00:41</summary>
+
+| Rotator patroli | Drift di depan truk |
+| --- | --- |
+| [![Rotator patroli](Galeri/1353.jpg)](Galeri/1353.jpg) | [![Drift di depan truk](Galeri/2134.jpg)](Galeri/2134.jpg) |
+
+Buka `Simpang-31-Rev1.blend`. Coba frame **1353** untuk rotator, **2134** untuk drift, atau **2224** untuk gerak suspensi patroli.
+
+[**Unduh Simpang · ZIP 555,8 MB**](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-Simpang-Rev1.zip) · [Panduan render](Panduan.md#render-satu-gambar)
+
+</details>
+
+<details>
+<summary><strong>06 &nbsp; Akhir</strong> &nbsp; · &nbsp; 01:35</summary>
+
+| Bulevar dari belakang | Mobil melewati kamera |
+| --- | --- |
+| [![Bulevar dari belakang](Galeri/2409.jpg)](Galeri/2409.jpg) | [![Mobil melewati kamera](Galeri/2477.jpg)](Galeri/2477.jpg) |
+
+Buka `Akhir-29.blend` dan pilih frame **2409**. Judul penutup serta kredit mulai di frame **2496** pada linimasa film.
+
+[**Unduh Akhir · ZIP 338,3 MB**](https://github.com/cheskyy/Slipstream/releases/download/v31-blender/SLIPSTREAM-31-Akhir-29.zip) · [Panduan render](Panduan.md#render-satu-gambar)
+
+</details>
+
+[Galeri lengkap](Galeri/README.md) · [Peta frame film ke Blender](Panduan.md#peta-frame) · [Kredit dan lisensi](Kredit/README.md) · [Rilis 2K Revisi 1](https://github.com/cheskyy/Slipstream/releases/tag/v32.1)
