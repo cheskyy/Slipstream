@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>SLIPSTREAM — Terminal Sagara</title>
+<meta name="description" content="Tonton film animasi 3D SLIPSTREAM karya Jun dan Chelsea dalam 720p atau 2K. Pilih adegan dan jelajahi sumber Blender.">
+<meta property="og:title" content="SLIPSTREAM • Terminal Sagara">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://raw.githubusercontent.com/cheskyy/Slipstream/768c8eca2b1cf9a3f8aea70f9aa1cd7650d8c95f/Galeri/1723.jpg">
+<meta name="theme-color" content="#0b0f11">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%230b0f11'/%3E%3Cpath%20stroke='%2385c5ea'%20stroke-width='4'%20d='M11%206%204%2026'/%3E%3Cpath%20stroke='%23fc745c'%20stroke-width='4'%20d='M19%206%2012%2026'/%3E%3Cpath%20stroke='%23eee'%20stroke-width='4'%20d='M27%206%2020%2026'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#0b0f11;--raised:#12181b;--light:#edf1ef;--dim:#a3aeb1;--line:#2a3336;--mint:#98f2cc;--blue:#85c5ea;--red:#fc745c;--mono:"Cascadia Mono",Consolas,"Courier New",monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -104,40 +110,69 @@ h2{font-size:20px;line-height:1.3;letter-spacing:-.5px;font-weight:640}
 footer{padding:19px 0 30px;margin-top:29px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;gap:15px;flex-wrap:wrap}
 footer nav{display:flex;gap:21px;flex-wrap:wrap}
 #feedback{font-size:14px;margin:0 0 17px;color:#ffcaa8;background:#2b201d;padding:10px 12px;border-radius:4px}
-.loadhint{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
-.loadhint .file{font-weight:600;color:var(--mint)}
-.loadhint .file:hover{text-decoration:underline}
 dialog{background:#11181b;border:1px solid #344044;border-radius:8px;color:var(--light);padding:24px;width:min(94vw,480px)}
 dialog::backdrop{background:#000b}
 dialog p{margin:14px 0}
-dialog .actions{flex-wrap:wrap}
 @media(min-width:1450px){.chapter strong{font-size:17px}.chapter{padding:10px 15px;gap:17px}.index .between{height:42px}}
 @media(max-width:1100px){.branding>span,.loadhint{display:none}.chapter{gap:9px;padding:7px 9px}.folio{grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr)}.readout{font-size:12px;gap:7px;margin-left:5px}.controls,.stats{gap:3px}.index .between{height:34px}.chapter strong{font-size:14px}.detail{margin-top:10px;padding-top:14px}.frameid{font-size:11px}.spec{letter-spacing:.5px}}
 @media(max-width:860px){.wrap{width:92%}.top{height:68px}main{padding-top:18px}.folio{display:flex;gap:21px;flex-direction:column}.index{border-top:1px solid var(--line);padding-top:16px}#chapters{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}.chapter{min-height:65px}.shots{margin-top:18px;padding-top:15px}#frames{grid-template-columns:repeat(3,1fr);gap:16px 12px}.readout{font-size:13px}.controls{gap:5px}.btn{font-size:13px;min-height:38px;padding:0 12px}.panel{padding-top:6px}.shots small{font-size:12px}.chapter strong{font-size:15px}}
 @media(max-width:610px){.logo{font-size:21px}.top .btn{font-size:12.5px;padding:0 10px;gap:6px;min-height:34px}.top .actions{gap:6px}.top .pick{width:35px;padding:0}.top .pick span{display:none}.top .btn svg{width:15px;height:15px}#vol,.readout .total,.readout .divider{display:none}.bar{min-height:38px;gap:1px}.controls,.stats{gap:0}.icon{width:31px}.circle{width:33px;height:33px}.readout{margin-left:7px;gap:0;font-size:12px}.panel{padding-top:3px}.chapter{grid-template-columns:55px minmax(0,1fr);min-height:58px;padding:7px;gap:8px}.chapter svg{display:none}.chapter img{aspect-ratio:1.32}.chapter strong{font-size:13px}.chapter .timecode{font-size:11px}.detail{gap:9px;flex-wrap:wrap}h1{font-size:23px;letter-spacing:-.6px}.src{align-items:flex-start;gap:3px}.shots small{display:none}#frames{grid-template-columns:repeat(2,1fr)}.shot .name{font-size:13px}.shot .timecode{font-size:11px}footer{font-size:12px;gap:9px;margin-top:21px}footer nav{gap:14px}.playback .label{font-size:9px;left:9px;top:9px}.kicker{font-size:10px}.chapter .duration{display:none}.index h2,.shots h2{font-size:17px}}
 @media(max-width:375px){.logo{font-size:17px}.top .actions{gap:3px}.top .btn{font-size:11px}.chapter{grid-template-columns:1fr}.chapter img{display:none}.icon{width:28px}#speed{width:37px}}
+.quality{display:flex;background:#12191b;border:1px solid #344045;border-radius:5px;padding:3px;gap:3px}
+.quality button{padding:0 15px;font:600 14px var(--mono);height:32px;min-width:56px;color:var(--dim);border-radius:3px}
+.quality button[aria-pressed=true]{background:#253d36;color:var(--mint)}
+#still{pointer-events:none}
+#media{background:#050607}
+#soundPrompt,#loading,.onfilm,#tip{position:absolute;display:flex;align-items:center;justify-content:center}
+#soundPrompt,#loading,#tip{gap:8px;padding:8px 12px;background:#0b1114ee;border-radius:5px;font-size:13px;font-weight:600;color:white}
+#soundPrompt{bottom:16px;left:16px;border:1px solid #ffffff45}
+#soundPrompt svg{color:var(--mint);width:17px}
+#loading{left:16px;bottom:16px;pointer-events:none}
+.spin{display:block;height:15px;width:15px;border-radius:100%;border:2px solid #526361;border-top-color:var(--mint);animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.onfilm{background:rgba(7,16,19,.76);border:1px solid #ffffff75;color:white;width:65px;height:65px;border-radius:100%}
+.onfilm svg{width:29px;height:29px}
+.player{position:relative}
+#tip{right:0;bottom:66px;max-width:100%;border:1px solid #334943;color:var(--mint);z-index:3}
+#linkText{width:100%;padding:12px;color:var(--light);background:#101719;border-radius:5px;border:1px solid var(--line)}
+@media(max-width:610px){
+ .top{gap:6px}.quality{gap:1px;padding:2px}.quality button{padding:0 7px;font-size:12px;height:28px;min-width:33px}
+ #save{width:34px;padding:0}#save span{display:none}
+ #soundPrompt,#loading{font-size:11px;left:8px;bottom:8px;padding:5px 8px}
+ .onfilm{width:46px;height:46px}.onfilm svg{width:23px;height:23px}
+ .icon svg{width:17px;height:17px}
+}
+@media(max-width:380px){.readout{font-size:11px}.icon{width:26px}.quality button{min-width:28px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
   <div class="branding"><div class="logo" aria-label="Slipstream"><b></b><b></b><b></b>SLIPSTREAM</div><span>Terminal Sagara</span></div>
-  <div class="actions"><button class="btn pick" data-pick aria-label="Buka MP4 lokal" title="Pilih video dari perangkat ini"><i data-icon="folder"></i><span>Buka MP4</span></button>
-  <a class="btn primary" href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4"><i data-icon="down"></i> Unduh film 2K</a></div>
+  <div class="actions">
+    <div class="quality" role="group" aria-label="Kualitas video">
+      <button id="hd" data-q="720p" aria-pressed="true" title="1280 × 720">720p</button>
+      <button id="qhd" data-q="2k" aria-pressed="false" title="2560 × 1440">2K</button>
+    </div>
+    <a class="btn primary" id="save" href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-720p-Rev1.mp4" aria-label="Unduh film"><i data-icon="down"></i><span>Unduh film</span></a>
+  </div>
 </header>
 <main>
-  <input type="file" id="pick" accept="video/mp4,.mp4" hidden>
   <p id="feedback" hidden role="status"></p>
   <div class="folio">
     <section class="player" aria-label="Pemutar dan cuplikan">
       <div id="screen">
         <div class="playback" id="media">
-          <img id="still" alt="">
-          <video playsinline preload="metadata" id="film" hidden></video>
-          <span class="label"><i></i> Galeri film</span>
+          <img id="still" src="Galeri/1723.jpg" alt="BMW M2 diikuti mobil patroli">
+          <video playsinline preload="auto" id="film" poster="Galeri/1723.jpg" aria-label="Film SLIPSTREAM"></video>
+          <button class="onfilm" id="start" aria-label="Putar film" hidden><i data-icon="play"></i></button>
+          <button id="soundPrompt" hidden><i data-icon="sound"></i>Aktifkan suara</button>
+          <span id="loading" role="status"><span class="spin"></span> <span id="wait">Memuat film</span></span>
         </div>
         <div class="panel">
-          <div class="rail"><div id="segments"></div><span id="pin"></span><input id="seek" type="range" min="1" max="2734" step="1" value="1723" aria-label="Pilih waktu film"></div>
+          <div class="rail"><div id="segments"></div><span id="pin"></span><input id="seek" type="range" min="1" max="2734" step="1" value="1" aria-label="Pilih waktu film"></div>
           <div class="bar">
             <div class="controls">
               <button class="icon" id="prev" title="Cuplikan sebelumnya" aria-label="Cuplikan sebelumnya"><i data-icon="prev"></i></button>
@@ -146,14 +181,15 @@ dialog .actions{flex-wrap:wrap}
               <div class="readout"><strong id="now"></strong><span class="divider">/</span><span class="total">01:49,36</span></div>
             </div>
             <div class="stats">
-              <span class="loadhint" id="hint"><button data-pick class="file">Buka MP4</button> untuk memutar</span>
-              <button id="speed" hidden title="Ubah kecepatan pemutaran" aria-label="Kecepatan pemutaran">1×</button>
-              <div class="volume" id="audio" hidden><button class="icon" id="mute" aria-label="Matikan suara"><i data-icon="sound"></i></button><input id="vol" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
+              <button class="icon" id="share" aria-label="Salin tautan ke waktu ini" title="Salin tautan ke waktu ini"><i data-icon="link"></i></button>
+              <button id="speed" title="Ubah kecepatan pemutaran" aria-label="Kecepatan pemutaran">1×</button>
+              <div class="volume" id="audio"><button class="icon" id="mute" aria-label="Matikan suara"><i data-icon="sound"></i></button><input id="vol" type="range" min="0" max="1" step=".01" value="1" aria-label="Volume"></div>
               <button class="icon" id="full" aria-label="Layar penuh" title="Layar penuh"><i data-icon="full"></i></button>
             </div>
           </div>
         </div>
       </div>
+      <div id="tip" role="status" hidden></div>
       <div class="detail">
         <div><div class="kicker"><span id="chapterNo"></span> &nbsp; / &nbsp; <span id="shotno"></span></div>
         <h1 id="caption"></h1></div>
@@ -165,19 +201,19 @@ dialog .actions{flex-wrap:wrap}
       <div id="chapters"></div>
     </aside>
   </div>
-  <section class="shots"><div class="between"><h2 id="striptitle">Cuplikan</h2><small>Gunakan tombol ← dan → untuk berpindah</small></div><div id="frames"></div></section>
+  <section class="shots"><div class="between"><h2 id="striptitle">Cuplikan</h2><small>← dan → untuk berpindah satu frame</small></div><div id="frames"></div></section>
 </main>
-<footer><div>Jun 008 &nbsp; / &nbsp; Chelsea 010 &nbsp; · &nbsp; Pemodelan 3D</div><div class="spec">2K &nbsp; 25 FPS &nbsp; REV. 01</div><nav><a href="https://github.com/cheskyy/Slipstream/blob/v32.1/Panduan.md">Panduan Blender</a><a href="https://github.com/cheskyy/Slipstream/tree/v32.1/Kredit">Kredit</a><a href="https://github.com/cheskyy/Slipstream">GitHub ↗</a></nav></footer>
+<footer><div>Jun 008 &nbsp; / &nbsp; Chelsea 010 &nbsp; · &nbsp; Pemodelan 3D</div><div class="spec">25 FPS &nbsp; / &nbsp; REV. 01</div><nav><a href="https://github.com/cheskyy/Slipstream/blob/main/Panduan.md">Panduan Blender</a><a href="https://github.com/cheskyy/Slipstream/tree/main/Kredit">Kredit</a><a href="https://github.com/cheskyy/Slipstream">GitHub ↗</a></nav></footer>
 </div>
-<dialog id="help"><div class="between"><h2>Putar film dari perangkatmu</h2><button id="close" class="icon" aria-label="Tutup"><i data-icon="cross"></i></button></div>
-<p>Unduh film 2K sekali, lalu pilih file <strong>SLIPSTREAM-32-2K-Rev1.mp4</strong>. Video diputar di perangkatmu dan tidak dikirim ke server.</p>
-<p class="dim">Kamu bisa langsung menjelajahi 34 cuplikan tanpa mengunduh video.</p>
-<div class="actions"><a class="btn" href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4"><i data-icon="down"></i>Unduh 325,2 MB</a><button class="btn primary" id="playfile" data-pick><i data-icon="folder"></i>Pilih MP4</button></div></dialog>
+<dialog id="linkDialog"><div class="between"><h2>Bagikan adegan</h2><button id="close" class="icon" aria-label="Tutup"><i data-icon="cross"></i></button></div>
+<p>Salin tautan untuk membuka film dari waktu ini.</p>
+<input id="linkText" aria-label="Tautan adegan" readonly>
+</dialog>
 <noscript>Aktifkan JavaScript untuk menjelajahi adegan atau <a href="https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4">unduh langsung filmnya</a>.</noscript>
 <script>
 const $=id=>document.getElementById(id);
 const icons={
-  folder:'<path d="M3 19V5h7l2 3h9v11zM3 11h18"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7 .5l3-3A5 5 0 0 0 13 3.4l-2 2m3 6a5 5 0 0 0-7-.6l-3 3A5 5 0 0 0 11 21l2-2"/>',
   down:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   full:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
   small:'<path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>',
@@ -202,7 +238,7 @@ function stamp(f,short=false){
   return pad(Math.floor(t/6000))+':'+pad(Math.floor(t/100)%60)+(short?'':','+pad(t%100));
 }
 const nearest=(n,items)=>items.reduce((a,b)=>Math.abs(a.f-n)<=Math.abs(b.f-n)?a:b);
-let frame=1723, chosen=null, chapter=-1, loaded=false, blob=null, going=false, loop=0, touched=false;
+let frame=1, chosen=null, chapter=-1, loop=0;
 const related=gi=>frames.filter(v=>v.g===gi);
 function srcAt(f) {
   if(f<=406)return [0,f];
@@ -223,7 +259,7 @@ groups.forEach((g,i)=>{
   const preview=frames.find(q=>q.f===g.cover);
   btn.className='chapter';
   btn.innerHTML='<img alt="" src="'+preview.img+'"><div><strong>'+g.title+'</strong><span class="timecode">'+stamp(g.start,true)+'<span class="duration"> – '+stamp(g.end+1,true)+'</span></span></div>'+ico('arrow');
-  btn.onclick=()=>jump(loaded?g.start:preview.f);
+  btn.onclick=()=>jump(g.start);
   chapterList.append(btn);
   const span=document.createElement('span');
   span.style.flex=String(g.end+1-g.start);
@@ -247,17 +283,15 @@ function draw(f,force=false){
   f=Math.max(1,Math.min(end,Math.round(f)));
   let i=region(f);
   const o=nearest(f,related(i));
-  if(!loaded) f=o.f;
   if(f===frame&&!force&&chosen===o)return;
   frame=f;
   if(chapter!==i||force){chapter=i;populate(i)}
   if(chosen!==o||force){
     chosen=o;
-    $('still').src=o.img;$('still').alt=o.name;
     $('chapterNo').textContent=pad(i+1)+'  '+groups[i].title;
     [...strip.children].forEach(b=>b.setAttribute('aria-current',String(+b.dataset.frame===o.f)));
   }
-  current.textContent=loaded?groups[chapter].active:o.name;
+  current.textContent=groups[chapter].active;
   $('shotno').textContent='F '+String(frame).padStart(4,'0');
   $('now').textContent=stamp(frame);
   seek.value=frame;seek.setAttribute('aria-valuetext',stamp(frame));
@@ -280,91 +314,223 @@ function draw(f,force=false){
   $('prev').disabled=frame<=frames[0].f;
   $('next').disabled=frame>=frames[frames.length-1].f;
 }
-function jump(f) {
-  touched=true;
-  if(loaded)player.currentTime=(f-.75)/fps;
-  draw(f);
+const baseURL='https://github.com/cheskyy/Slipstream/releases/download/v32.1/';
+const streams={
+  '720p':{title:'720p',url:baseURL+'SLIPSTREAM-32-720p-Rev1.mp4',width:1280},
+  '2k':{title:'2K',url:baseURL+'SLIPSTREAM-32-2K-Rev1.mp4',width:2560}
+};
+const params=new URLSearchParams(location.search);
+let quality=params.get('q')==='2k'?'2k':'720p';
+const indexOfTime=t=>Math.min(end,Math.max(1,Math.floor(t*fps+.0005)+1));
+let target=indexOfTime(Number(params.get('t'))||0),wantsPlay=true;
+let waiting=true, retryAllowed=true, serial=0, soundChoice=false, switching=true;
+let noteTimer, delay, intendedRate=1;
+function notify(message){
+  clearTimeout(noteTimer);
+  $('tip').textContent=message;
+  $('tip').hidden=false;
+  noteTimer=setTimeout(()=>$('tip').hidden=true,3200);
 }
-function hop(direction){
-  const next=direction>0?frames.find(o=>o.f>frame):frames.slice().reverse().find(o=>o.f<frame);
-  if(next)jump(next.f);
+function pending(active){
+  waiting=active;
+  clearTimeout(delay);
+  if(!active){$('loading').hidden=true;return}
+  delay=setTimeout(()=>{
+    if(waiting&&wantsPlay){
+      $('wait').textContent='Memuat '+streams[quality].title;
+      $('loading').hidden=false;
+    }
+  },380);
 }
-function setStatus(text=''){$('feedback').textContent=text;$('feedback').hidden=!text}
-function setVideo(value){
-  loaded=value;player.hidden=!value;$('still').hidden=value;
-  $('media').classList.toggle('loaded',value);
-  $('audio').hidden=$('speed').hidden=!value;
-  $('hint').hidden=value;
-  draw(frame,true);
+function drawSound(){
+  const off=player.muted||player.volume===0;
+  $('vol').value=off?0:player.volume;
+  $('mute').innerHTML=ico(off?'silent':'sound');
+  $('mute').setAttribute('aria-label',off?'Aktifkan suara':'Matikan suara');
+  $('soundPrompt').hidden=!off||soundChoice||!wantsPlay||waiting;
 }
-function tick(){
-  draw(Math.floor(player.currentTime*fps+.0005)+1);
-  if(!player.paused)loop=requestAnimationFrame(tick);
+function buttons(){
+  const pause=wantsPlay&&!player.ended;
+  $('play').title=pause?'Jeda':'Putar film';
+  $('play').setAttribute('aria-label',$('play').title);
+  $('play').innerHTML=ico(pause?'pause':'play');
+  $('start').hidden=pause;
+  $('start').setAttribute('aria-label',player.ended?'Putar ulang':'Putar film');
+  drawSound();
+}
+function drawTime(){
+  if(!switching&&!player.seeking&&player.readyState>=2)draw(indexOfTime(player.currentTime));
+}
+function animate(){
+  drawTime();
+  if(!player.paused&&!player.ended)loop=requestAnimationFrame(animate);
+}
+function jump(f){
+  target=Math.max(1,Math.min(end,Math.round(f)));
+  if(player.error){setQuality(quality,true);return}
+  if(player.readyState)player.currentTime=(target-.75)/fps;
+  draw(target);
+}
+function hop(step){
+  const list=step>0?frames:frames.slice().reverse();
+  const o=list.find(q=>(q.f-frame)*step>0);
+  if(o)jump(o.f);
+}
+function failure(){
+  if(!player.error)return;
+  if(retryAllowed){
+    retryAllowed=false;
+    const other=quality==='2k'?'720p':'2k';
+    notify('Beralih ke '+streams[other].title+' karena video belum termuat.');
+    setQuality(other,wantsPlay);
+    return;
+  }
+  switching=false;pending(false);wantsPlay=false;
+  $('feedback').textContent='Film belum bisa dimuat. Tekan Putar untuk mencoba lagi atau pilih Unduh film.';
+  $('feedback').hidden=false;buttons();
+}
+async function play(){
+  const token=serial;
+  wantsPlay=true;
+  buttons();
+  try{await player.play()}
+  catch(error){
+    if(token!==serial||!wantsPlay||error.name==='AbortError')return;
+    if(error.name==='NotAllowedError'&&!player.muted){
+      player.muted=true;drawSound();
+      try{await player.play();return}catch{}
+    }
+    if(token===serial&&!player.error){
+      wantsPlay=false;pending(false);buttons();
+    }
+  }
+}
+function setQuality(q,autoplay){
+  if(!streams[q])return;
+  serial++;
+  quality=q;
+  switching=true;
+  wantsPlay=autoplay;
+  $('feedback').hidden=true;
+  for(const button of document.querySelectorAll('[data-q]')){
+    button.setAttribute('aria-pressed',String(button.dataset.q===q));
+  }
+  const info=streams[q];
+  $('save').href=info.url;
+  $('save').title='Unduh film '+info.title;
+  $('save').setAttribute('aria-label',$('save').title);
+  $('wait').textContent='Memuat '+info.title;
+  pending(autoplay);buttons();
+  player.src=info.url;
+  player.playbackRate=intendedRate;
+  if(autoplay)play();
+  else player.load();
+}
+function pause(){
+  wantsPlay=false;
+  player.pause();
+  pending(false);
+  buttons();
 }
 function toggle(){
-  if(!loaded){$('help').showModal();return}
-  if(player.paused)player.play().catch(()=>setStatus('Video belum bisa diputar. Pilih MP4 2K dari rilis ini.'));
-  else player.pause();
+  if(player.error){retryAllowed=true;target=frame;setQuality(quality,true);return}
+  if(wantsPlay&&!player.ended){pause();return}
+  if(player.ended||frame===end)jump(1);
+  play();
 }
-function state(){
-  const label=player.paused?'Putar film':'Jeda';
-  $('play').setAttribute('aria-label',label);$('play').title=label;$('play').innerHTML=ico(player.paused?'play':'pause');
-  cancelAnimationFrame(loop);if(loaded)tick();
+function sound(){
+  soundChoice=true;
+  const off=player.muted||player.volume===0;
+  if(!player.volume)player.volume=1;
+  player.muted=!off;
+  drawSound();
 }
-player.onplay=state;player.onpause=state;player.onended=state;
-player.onseeked=()=>{if(loaded&&player.paused)draw(Math.floor(player.currentTime*fps+.0005)+1)};
 player.onloadedmetadata=()=>{
-  if(!Number.isFinite(player.duration)||Math.abs(player.duration-end/fps)>.05||player.videoWidth!==2560||player.videoHeight!==1440){
-    setStatus('Pilih SLIPSTREAM-32-2K-Rev1.mp4 agar waktu dan nomor frame sesuai.');
-    setVideo(false);return;
+  if(player.videoWidth!==streams[quality].width||Math.abs(player.duration-end/fps)>.1){
+    $('feedback').textContent='Ukuran atau durasi film berbeda dari versi yang dipilih.';
+    $('feedback').hidden=false;
   }
-  setStatus();
-  frame=touched?frame:1;
-  setVideo(true);
-  player.currentTime=(frame-.75)/fps;
-  if(going){going=false;toggle()}
+  player.playbackRate=intendedRate;
+  if(target!==1)player.currentTime=(target-.75)/fps;
+  switching=false;
+  draw(target);
 };
-player.onerror=()=>{if(blob)setStatus('Video belum bisa dibuka. Pilih MP4 master dari rilis 2K.');setVideo(false)};
-$('pick').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  e.target.value='';
-  if(f.size!==325205592){setStatus('Gunakan file SLIPSTREAM-32-2K-Rev1.mp4 berukuran 325,2 MB agar linimasa sesuai.');return}
-  if(blob)URL.revokeObjectURL(blob);
-  blob=URL.createObjectURL(f);
-  player.src=blob;player.load();
+player.onloadeddata=()=>{$('still').hidden=true;if(!wantsPlay)pending(false);buttons()};
+player.onplay=()=>{wantsPlay=true;buttons()};
+player.onplaying=()=>{
+  $('still').hidden=true;pending(false);buttons();
+  cancelAnimationFrame(loop);animate();
 };
-document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-  going=b.id==='playfile';$('help').close();$('pick').click();
-});
-$('close').onclick=()=>$('help').close();
+player.onpause=()=>{
+  if(switching)return;
+  cancelAnimationFrame(loop);
+  wantsPlay=false;pending(false);drawTime();buttons();
+};
+player.onended=()=>{wantsPlay=false;draw(end);pending(false);buttons()};
+player.onwaiting=()=>{if(wantsPlay)pending(true)};
+player.oncanplay=()=>{pending(false);buttons()};
+player.onseeked=()=>{drawTime();if(!player.paused&&!waiting){cancelAnimationFrame(loop);animate()}};
+player.onerror=failure;
+player.onvolumechange=drawSound;
+player.ontimeupdate=drawTime;
 $('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
-$('play').onclick=toggle;player.onclick=toggle;
-$('seek').oninput=e=>jump(+e.target.value);
-$('vol').oninput=e=>{player.volume=+e.target.value;player.muted=player.volume===0};
-$('mute').onclick=()=>{if(!player.volume)player.volume=1;player.muted=!player.muted};
-player.onvolumechange=()=>{
-  const muted=player.muted||player.volume===0;
-  $('vol').value=muted?0:player.volume;
-  $('mute').innerHTML=ico(muted?'silent':'sound');
-  $('mute').setAttribute('aria-label',muted?'Aktifkan suara':'Matikan suara');
-};
+$('play').onclick=toggle;$('start').onclick=toggle;player.onclick=toggle;
+$('media').classList.add('loaded');
+seek.oninput=()=>jump(+seek.value);
+$('vol').oninput=e=>{soundChoice=true;player.volume=+e.target.value;player.muted=player.volume===0;drawSound()};
+$('mute').onclick=$('soundPrompt').onclick=sound;
 $('speed').onclick=()=>{
   const speeds=[.25,.5,1,1.5,2];
-  player.playbackRate=speeds[(speeds.indexOf(player.playbackRate)+1)%speeds.length];
-  $('speed').textContent=player.playbackRate+'×';
+  intendedRate=speeds[(speeds.indexOf(intendedRate)+1)%speeds.length];
+  player.playbackRate=intendedRate;
+  $('speed').textContent=intendedRate+'×';
 };
-$('full').hidden=!document.fullscreenEnabled;
-$('full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen()};
-document.onfullscreenchange=()=>$('full').innerHTML=ico(document.fullscreenElement?'small':'full');
+$('full').hidden=!document.fullscreenEnabled&&!player.webkitEnterFullscreen;
+$('full').onclick=async()=>{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  if(document.fullscreenEnabled)await $('screen').requestFullscreen();
+  else if(player.webkitEnterFullscreen)player.webkitEnterFullscreen();
+};
+document.onfullscreenchange=()=>{
+  $('full').innerHTML=ico(document.fullscreenElement?'small':'full');
+  $('full').setAttribute('aria-label',document.fullscreenElement?'Keluar layar penuh':'Layar penuh');
+};
+document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{
+  if(btn.dataset.q===quality&&!player.error)return;
+  const resume=wantsPlay&&!player.ended;
+  target=frame;
+  retryAllowed=true;
+  setQuality(btn.dataset.q,resume);
+  const url=new URL(location.href);
+  url.searchParams.set('q',quality);
+  if(location.protocol.startsWith('http'))history.replaceState(null,'',url.href);
+});
+$('close').onclick=()=>$('linkDialog').close();
+$('share').onclick=async()=>{
+  const url=new URL(location.protocol.startsWith('http')?location.href:'https://slipstream-sagara.dikadana34.chatgpt.site/');
+  url.search='';
+  url.searchParams.set('t',((frame-1)/fps).toFixed(2));
+  url.searchParams.set('q',quality);
+  try{await navigator.clipboard.writeText(url.href);notify('Tautan waktu '+stamp(frame)+' disalin.')}
+  catch{
+    $('linkText').value=url.href;
+    $('linkDialog').showModal();
+    $('linkText').select();
+  }
+};
 document.addEventListener('keydown',e=>{
-  if($('help').open||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
+  if($('linkDialog').open||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;
   if(e.code==='Space'&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();toggle()}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-    e.preventDefault();const step=e.key==='ArrowRight'?1:-1;
-    if(loaded){player.pause();jump(Math.max(1,Math.min(end,frame+step)))}else hop(step);
+    e.preventDefault();
+    pause();
+    jump(frame+(e.key==='ArrowRight'?1:-1));
   }
+  if(e.key.toLowerCase()==='m')sound();
 });
-draw(frame,true);
+draw(target,true);
+setQuality(quality,true);
+
 </script>
 </body>
 </html>

@@ -2,19 +2,20 @@
 
 [Halaman utama](README.md) · [Pemutar](#jelajahi-film) · [Sunting video](#sunting-video) · [Unduh adegan](#unduh-adegan) · [Render satu gambar](#render-satu-gambar) · [Peta frame](#peta-frame)
 
-Untuk menonton, langsung [unduh MP4 2K](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4). Panduan ini untuk kamu yang ingin mengubah video atau mencoba render di **Blender 5.3.1**.
+[Tonton film di browser](https://slipstream-sagara.dikadana34.chatgpt.site/) atau simpan MP4 dalam [720p](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-720p-Rev1.mp4) atau [2K](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4). Untuk mengubah model, kamera, dan animasi, gunakan **Blender 5.3.1**.
 
 ## Jelajahi film
 
-1. [Unduh pemutar interaktif](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-Interaktif.html) lalu buka file HTML di Chrome atau Edge. Jika kamu sudah mengekstrak arsip repositori, buka langsung `index.html` di folder utama. Pertahankan folder `Galeri` di sebelahnya.
-2. Pilih adegan lalu klik salah satu gambar. Di bawah gambar ada tautan paket 3D dan nomor frame sumber untuk dibuka di Blender.
-3. Untuk memutar video, klik **Buka MP4** dan pilih [master 2K](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4) dari perangkatmu. Gunakan tombol **←** dan **→** untuk maju atau mundur satu frame saat video terbuka. Tombol di samping **Putar** berpindah antarcuplikan.
+1. Buka [pemutar SLIPSTREAM](https://slipstream-sagara.dikadana34.chatgpt.site/). Film diputar langsung dari GitHub. Jika perlu, tekan **Putar** atau **Aktifkan suara**.
+2. Gunakan **720p** untuk menghemat data atau **2K** untuk melihat detail. Kamu bisa berganti resolusi di waktu yang sama.
+3. Pilih adegan atau klik gambar di deretan cuplikan. Gunakan **←** dan **→** untuk berpindah satu frame. Ikon tautan menyalin alamat sesuai waktu film.
+4. Lihat nama paket dan nomor **frame sumber** di bawah video. Klik nama paket untuk mengunduh ZIP yang bisa dibuka di Blender.
 
-Pemutar bekerja di perangkatmu. Kamu bisa melihat 34 gambar tanpa MP4 dan memutar film tanpa mengunggahnya ke mana pun.
+Contohnya, [buka drift di depan truk](https://slipstream-sagara.dikadana34.chatgpt.site/?t=85.32). Frame **2134** di film cocok dengan frame **2134** di paket **Simpang**.
 
 ## Sunting video
 
-Unduh dua file ini, lalu simpan dalam satu folder. Pertahankan nama file agar Blender menemukan videonya.
+Gunakan master 2K untuk linimasa Blender. Unduh dua file ini, lalu simpan dalam satu folder. Pertahankan nama file agar Blender menemukan videonya.
 
 - [Sunting-32.blend](https://github.com/cheskyy/Slipstream/releases/download/v32.1/Sunting-32.blend) menyimpan 52 potongan gambar dan satu trek suara stereo.
 - [SLIPSTREAM-32-2K-Rev1.mp4](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SLIPSTREAM-32-2K-Rev1.mp4) menyediakan gambar dan suara untuk seluruh potongan.
@@ -25,7 +26,7 @@ Kamu bisa mengubah urutan gambar atau mengganti satu potongan dengan hasil rende
 
 ## Unduh adegan
 
-Untuk mengubah objek, material, atau kamera, klik nama adegan di tabel. Pilih satu ZIP saja untuk mulai. Tombol **Code → Download ZIP** di GitHub hanya memuat pemutar, panduan, galeri, kredit, dan linimasa. Film serta enam paket 3D tersedia lewat tautan unduhan terpisah.
+Untuk mengubah objek, material, atau kamera, klik nama adegan di tabel. Pilih satu ZIP saja untuk mulai. Tombol **Code → Download ZIP** di GitHub hanya memuat halaman web, panduan, galeri, kredit, dan linimasa. Film serta enam paket 3D tersedia lewat tautan unduhan terpisah.
 
 | Unduh ZIP | Ukuran | Frame sumber yang dipakai | Coba di Blender |
 | --- | ---: | --- | --- |
@@ -90,6 +91,6 @@ Nomor pada linimasa film dan di dalam adegan 3D kadang berbeda. Misalnya, gambar
 | Video tidak terlihat atau suara hilang di linimasa | Pastikan MP4 selesai diunduh dan namanya tidak berakhiran `(1)`. Taruh di sebelah `Sunting-32.blend`, lalu buka ulang. |
 | F12 menampilkan video saat kamu ingin melihat objek 3D | Buka file Blender dari ZIP adegan. Pada **Output Properties → Post Processing**, nonaktifkan **Sequencer** untuk memakai kamera 3D. |
 | Kamera mengarah ke bagian lain | Cocokkan nomor frame sumber di tabel. Periksa juga apakah adegan dan kamera aktif sudah benar. |
-| ZIP gagal diekstrak | Unduh ulang dan cocokkan ukuran file. [Daftar SHA-256](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SHA256.txt) memuat nilai pemeriksaan setiap unduhan. |
+| ZIP gagal diekstrak | Unduh ulang dan cocokkan ukuran file. [Daftar SHA-256](https://github.com/cheskyy/Slipstream/releases/download/v32.1/SHA256.txt) memuat nilai untuk master 2K dan paket Blender. Nilai untuk 720p ada di [catatan rilis](https://github.com/cheskyy/Slipstream/releases/tag/v32.1). |
 
 [Galeri](Galeri/README.md) · [Kredit dan lisensi](Kredit/README.md) · [Rilis film](https://github.com/cheskyy/Slipstream/releases/tag/v32.1)
