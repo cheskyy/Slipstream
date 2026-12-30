@@ -1,6 +1,56 @@
-# Slipstream
+# SLIPSTREAM
 
-**Terminal Sagara　/　BMW M2 F87　/　Blender 5.3.1**
+**Terminal Sagara · BMW M2 F87 · Final Project Pemodelan 3D**
+
+[![Kemudi dan ban depan](Film/V31/Galeri/0345.jpg)](Film/V31/Galeri/0345.jpg)
+
+**Jun · NRP 008**　 /　 **Chelsea · NRP 010**
+
+Pintu hanggar terangkat. BMW M2 meluncur ke dermaga, meninggalkan lingkaran bekas ban, lalu masuk ke tengah kota. Di persimpangan terakhir, sebuah truk memotong jalurnya.
+
+[**Unduh film V31 · 720p · 1 menit 49,36 detik**](https://github.com/cheskyy/Slipstream/releases/download/v31/SLIPSTREAM-31-720p.mp4) · [Proyek Blender](Film/V31/) · [34 cuplikan](Film/V31/Galeri.md) · [Kredit](Film/V31/Kredit.md)
+
+Film memuat kilatan lampu patroli dan ledakan.
+
+## Versi 31 · Dari hanggar ke kota
+
+
+| Pantulan di kaca depan · 3,88 dtk | Menuju ambang pintu · 15,28 dtk |
+| --- | --- |
+| [![Pantulan di kaca depan](Film/V31/Galeri/0098.jpg)](Film/V31/Galeri/0098.jpg) | [![Menuju ambang pintu](Film/V31/Galeri/0383.jpg)](Film/V31/Galeri/0383.jpg) |
+
+| Drift di dermaga · 28,04 dtk | Pengemudi dan kabin · 33,20 dtk |
+| --- | --- |
+| [![Drift di dermaga](Film/V31/Galeri/0702.jpg)](Film/V31/Galeri/0702.jpg) | [![Pengemudi dan kabin](Film/V31/Galeri/0831.jpg)](Film/V31/Galeri/0831.jpg) |
+
+| Masuk pusat kota · 39,76 dtk | Persimpangan dari atas · 42,36 dtk |
+| --- | --- |
+| [![Masuk pusat kota](Film/V31/Galeri/0995.jpg)](Film/V31/Galeri/0995.jpg) | [![Persimpangan dari atas](Film/V31/Galeri/1060.jpg)](Film/V31/Galeri/1060.jpg) |
+
+| Rotator patroli · 53,84 dtk | Patroli berbelok · 56,12 dtk |
+| --- | --- |
+| [![Rotator patroli](Film/V31/Galeri/1347.jpg)](Film/V31/Galeri/1347.jpg) | [![Patroli berbelok](Film/V31/Galeri/1404.jpg)](Film/V31/Galeri/1404.jpg) |
+
+| Pengejaran dari trotoar · 73,04 dtk | Sayap belakang · 78,84 dtk |
+| --- | --- |
+| [![Pengejaran dari trotoar](Film/V31/Galeri/1827.jpg)](Film/V31/Galeri/1827.jpg) | [![Sayap belakang](Film/V31/Galeri/1972.jpg)](Film/V31/Galeri/1972.jpg) |
+
+[![Drift di depan truk](Film/V31/Galeri/2134.jpg)](Film/V31/Galeri/2134.jpg)
+
+*Detik 85,32 · BMW meluncur menyamping di depan truk.*
+
+
+| Jarak ban dan bumper · 86,92 dtk | Benturan · 91,04 dtk |
+| --- | --- |
+| [![Jarak ban dan bumper](Film/V31/Galeri/2174.jpg)](Film/V31/Galeri/2174.jpg) | [![Benturan](Film/V31/Galeri/2277.jpg)](Film/V31/Galeri/2277.jpg) |
+
+| Bulevar · 96,32 dtk | Sorot terakhir · 99,04 dtk |
+| --- | --- |
+| [![Bulevar](Film/V31/Galeri/2409.jpg)](Film/V31/Galeri/2409.jpg) | [![Sorot terakhir](Film/V31/Galeri/2477.jpg)](Film/V31/Galeri/2477.jpg) |
+
+Buka [Sunting-31.blend](Film/V31/Sunting-31.blend) di Blender 5.3.1 setelah mengunduh folder V31 beserta isinya. Linimasa berisi 43 klip dan satu trek stereo. [Petunjuk membuka proyek](Film/V31/README.md).
+
+## Arsip pengembangan
 
 ## Versi 15 · Garasi dan dermaga
 
@@ -116,11 +166,13 @@ Render pengembangan pada **1920 × 816**. Gambar sampul dan dua belas gambar ber
 
 ## Membuka proyek
 
+Petunjuk berikut untuk versi 13.
+
 Dua file adegan memakai [Git LFS](https://git-lfs.com/). Untuk salinan baru, jalankan perintah berikut dari folder tempat proyek akan disimpan.
 
 ```sh
 git lfs install
-git clone https://github.com/cheskyy/BeachWise.git Slipstream
+git clone https://github.com/cheskyy/Slipstream.git Slipstream
 cd Slipstream
 git lfs pull
 ```
@@ -136,7 +188,7 @@ Buka **`Film/Slipstream-13.blend`** untuk menyunting potongan kamera, dua kartu 
 | [Lihat.html](Film/Lihat.html) | Buka dari komputer setelah mengunduh proyek. Pilih empat gambar uji dan bandingkan tiga versi audio pada waktu yang sama. |
 | [Gambar-T4.ipynb](Film/Gambar-T4.ipynb) | Render gambar uji di Colab dengan GPU T4. Unggah satu atau kedua file adegan dari folder `Film`. |
 
-[Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/BeachWise/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
+[Buka notebook di Colab](https://colab.research.google.com/github/cheskyy/Slipstream/blob/main/Film/Gambar-T4.ipynb) untuk mengambil ulang gambar pada 1280 × 544 dan dua gambar detail pada 1920 × 816.
 
 ## Membandingkan suara
 

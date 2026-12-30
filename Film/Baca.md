@@ -28,7 +28,7 @@ Notebook mengambil 18 posisi kamera pada 1280 × 544, dengan batas 36 sampel, se
 | 23,52–26,08 | 589–652 | Judul Slipstream. Rem, turun gigi dan gesekan ban masuk lebih dulu. |
 | 26,08–30,00 | 653–750 | Kamera dari atas. Asap mengikuti roda belakang selama drift sekitar 201°. |
 
-*The Escape* menjadi acuan untuk sudut pandang, perubahan cahaya, ritme pengambilan dan jarak suara. Pengambilan luar mulai sekitar 0,12 detik lebih awal dan drift sekitar 0,20 detik lebih awal dari acuan agar busurnya selesai pada detik ke-30. Lokasi tetap Terminal Sagara dengan derek dan kontainer. BMW memakai sayap GT, splitter dan ambang samping buatan proyek. Semua gambar berasal dari adegan Blender. Suara dan musik dikerjakan dari pustaka proyek.
+Pengambilan luar mulai sekitar 0,12 detik lebih awal dan drift sekitar 0,20 detik lebih awal dari acuan agar busurnya selesai pada detik ke-30. Lokasi tetap Terminal Sagara dengan derek dan kontainer. BMW memakai sayap GT, splitter dan ambang samping buatan proyek. Semua gambar berasal dari adegan Blender. Suara dan musik dikerjakan dari pustaka proyek.
 
 ## Tata suara dan pemeriksaan
 

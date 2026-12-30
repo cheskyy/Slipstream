@@ -2,7 +2,7 @@
 
 [Dengarkan master stereo](Master.wav) · 30,00 detik · 25 fps · WAV PCM 24 bit, 48 kHz
 
-Musik **Garis Cahaya** berasal dari rekaman instrumental asli proyek yang dibuat dengan Sound. Edisi ini menyusun ulang bagian awal, jeda, ketukan dan akhir dari rekaman itu. *The Escape* menjadi acuan irama penyuntingan dan jarak suara. Seluruh musik serta efek di sini berasal dari pustaka SLIPSTREAM.
+Musik **Garis Cahaya** berasal dari rekaman instrumental asli proyek yang dibuat dengan Sound. Edisi ini menyusun ulang bagian awal, jeda, ketukan dan akhir dari rekaman itu. Seluruh musik serta efek di sini berasal dari pustaka SLIPSTREAM.
 
 ## Perbandingan untuk peninjauan
 

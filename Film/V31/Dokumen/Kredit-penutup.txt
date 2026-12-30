@@ -1,0 +1,80 @@
+01   KARTU PENUTUP RINGKAS
+
+SLIPSTREAM
+TERMINAL SAGARA  /  BMW M2
+
+FINAL PROJECT PEMODELAN 3D
+JUN  ·  NRP 008        CHELSEA  ·  NRP 010
+
+BLENDER  /  CYCLES  /  FFMPEG
+Kredit aset dan lisensi di laporan proyek
+
+
+02   VERSI PANJANG UNTUK DURASI TAMBAHAN
+
+SLIPSTREAM
+TERMINAL SAGARA  /  BMW M2
+FINAL PROJECT PEMODELAN 3D
+
+JUN  ·  NRP 008
+CHELSEA  ·  NRP 010
+
+ACUAN VISUAL
+RWB DRIFT  ·  @dzhe_ov
+
+MODEL KENDARAAN YANG DIADAPTASI
+BMW M2  ·  Manuel Contento
+Chevrolet Camaro SS 2009  ·  andikapratamaw
+Semi Truck  ·  Burhan
+Truck Trailer  ·  cmitche1
+Truck Wheels  ·  HGowl
+Sketchfab  /  CC BY 4.0
+
+PENGEMUDI DAN KABIN
+Mint  ·  Pierre-Louis Baril  ·  Seatla Morake
+Olly Frost  ·  AmJViZ  ·  Adam Wiese
+
+KENDARAAN DAN LINGKUNGAN
+ALEX SAMUSENKO  ·  Paweł Wałasiewicz
+Craft Studios  ·  Para kreator Poly Haven
+
+TEKSTUR DAN HDRI
+Poly Haven  ·  ambientCG
+
+PRODUKSI
+Blender  ·  Cycles  ·  Python  ·  FFmpeg  ·  Modal
+Bantuan AI  ·  ChatGPT
+
+Daftar sumber, lisensi dan adaptasi disertakan dalam laporan proyek.
+TERIMA KASIH SUDAH MENONTON
+
+
+03   ATRIBUSI UNTUK DESKRIPSI ATAU LAPORAN
+
+Kelima model berikut diadaptasi untuk SLIPSTREAM di bawah lisensi CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+BMW M2 — Manuel Contento (Sketchfab)
+https://sketchfab.com/3d-models/bmw-m2-394feedd0a0742c595917c7b0f6edcad
+Adaptasi untuk SLIPSTREAM — Cat, kaca, optik, pelek, kaliper, aero, kabin, pelat CHEL, stiker, suspensi dan rig roda.
+
+Chevrolet Camaro SS 2009 — andikapratamaw (Sketchfab)
+https://sketchfab.com/3d-models/chevrolet-camaro-ss-2009-e0dc72a58f01413b8b9ba67e2bd09344
+Adaptasi untuk SLIPSTREAM — Diadaptasi menjadi patroli 694. Perubahan pada corak bodi, rotator, pelindung depan, lampu, knalpot, roda, rig dan deformasi benturan.
+
+Semi Truck — Burhan (Sketchfab)
+https://sketchfab.com/3d-models/semi-truck-0b777f18e4e64173a4a8b69b65023581
+Adaptasi untuk SLIPSTREAM — Skala, cat merah, krom, kaca, gril, bemper, lampu, roda dan suspensi.
+
+Truck Trailer — cmitche1 (Sketchfab)
+https://sketchfab.com/3d-models/truck-trailer-cd9a5677626f4b648a4a3b1e0d9ca5b9
+Adaptasi untuk SLIPSTREAM — Panjang, panel, grafis, warna, lampu, roda dan gerak saat benturan.
+
+Truck Wheels — HGowl (Sketchfab)
+https://sketchfab.com/3d-models/truck-wheels-43876b554e364239baff169fbb40548c
+Adaptasi untuk SLIPSTREAM — Roda dipisah, diskalakan dan diposisikan ulang. Rotasi mengikuti jarak tempuh.
+
+Acuan visual — RWB DRIFT, @dzhe_ov.
+
+Catatan untuk tim
+Periksa nama pembuat dan izin distribusi sabuk dari berkas contoh sebelum membagikan berkas sumber. Rincian ada di Kredit-SLIPSTREAM.html.
