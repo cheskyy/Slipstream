@@ -50,6 +50,8 @@ Film memuat kilatan lampu patroli dan ledakan.
 
 Buka [Sunting-31.blend](Film/V31/Sunting-31.blend) di Blender 5.3.1 setelah mengunduh folder V31 beserta isinya. Linimasa berisi 43 klip dan satu trek stereo. [Petunjuk membuka proyek](Film/V31/README.md).
 
+[Unduh enam adegan 3D V31](https://github.com/cheskyy/Slipstream/releases/tag/v31-blender) · [Panduan render dan daftar frame](Film/V31/README.md#adegan-3d)
+
 ## Arsip pengembangan
 
 ## Versi 15 · Garasi dan dermaga
